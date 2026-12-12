@@ -27,7 +27,7 @@ Paths are relative to the plugin root.
 ## After writing
 
 - **Re-hash** every transferred file on the device and compare it with the library: `scripts/checks.py device-hashes --device ID --map <run>/install-map.json`, where the map is `{"<device path>": "<library path>"}`.
-- **Re-read** frontend metadata and collection files. Compare play counts and last-played times in each touched gamelist with the pre-install snapshot; none may go backwards. Then run the baseline check again.
+- **Re-read** frontend metadata and collection files. Compare play counts and last-played times in each touched gamelist with the pre-install snapshot; none may go backwards. Run `checks.py game-lists --device ID`: a game that was renamed or replaced must be renamed in the gamelists and in every custom collection. Then run the baseline check again.
 - **Snapshot again.** Take a `full` snapshot after the change, so the new state is recoverable too.
 - **Report each kind of evidence separately:** files verified, frontend display (seen by the owner or in a window-only capture), and an observed game launch. Without an observed launch, report runtime as pending.
 

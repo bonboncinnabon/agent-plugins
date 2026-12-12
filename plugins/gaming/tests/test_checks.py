@@ -399,6 +399,43 @@ class DeviceHashesTest(TempTest):
         self.assertIn("absolute device paths", err)
 
 
+class GameListsTest(TempTest):
+    def setUp(self):
+        super().setUp()
+        data = copy.deepcopy(EXAMPLE)
+        data["devices"]["here"] = {"label": "Here", "connect": {"method": "local"}, "paths": {"roms": str(self.dir / "roms")},
+                                   "frontend": {"app": "es-de", "home": str(self.dir / "es-de")}}
+        self.write("config/bonboncinnabon/gaming/profile.json", json.dumps(data).encode())
+        patcher = mock.patch.dict(os.environ, {"XDG_CONFIG_HOME": str(self.dir / "config")})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.write("roms/gba/Mario & Luigi.gba", b"1")
+        self.write("roms/gb/New.gb", b"2")
+
+    def lists(self, gba, collection):
+        games = "".join(f"<game><path>{path}</path></game>" for path in gba)
+        self.write("es-de/gamelists/gba/gamelist.xml", f"<gameList>{games}</gameList>".encode())
+        self.write("es-de/collections/custom-cozy.cfg", "".join(line + "\n" for line in collection).encode())
+        return run("game-lists", "--device", "here")
+
+    def test_passes_when_every_entry_has_its_game(self):
+        code, out, err = self.lists(["./Mario &amp; Luigi.gba"], ["%ROMPATH%/gb/New.gb", f"{self.dir}/roms/gb/New.gb"])
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual((json.loads(out)["entries"], json.loads(out)["stale"]), (3, []))
+
+    def test_names_entries_left_behind_by_a_rename(self):
+        code, out, err = self.lists(["./Mario &amp; Luigi.gba", "./Old.gba"], ["%ROMPATH%/gb/Old.gb"])
+        self.assertEqual(code, 1)
+        self.assertEqual([entry["game"] for entry in json.loads(out)["stale"]],
+                         [str(self.dir / "roms/gb/Old.gb"), str(self.dir / "roms/gba/Old.gba")])
+        self.assertIn("2 of 3 game list entries have no game", err)
+
+    def test_no_entries_at_all_is_a_failure(self):
+        code, _, err = run("game-lists", "--device", "here")
+        self.assertEqual(code, 1)
+        self.assertIn("no game list entries", err)
+
+
 class DeltaTest(TempTest):
     def test_lists_new_resized_and_recent_files_only(self):
         src, dst = self.dir / "src", self.dir / "dst"

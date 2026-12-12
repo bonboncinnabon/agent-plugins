@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `checks.py game-lists` finds gamelist and custom collection entries whose game was renamed or removed; onboarding runs it after a replacement.
+
 ## [0.1.0] - 2026-10-09
 
 ### Added
