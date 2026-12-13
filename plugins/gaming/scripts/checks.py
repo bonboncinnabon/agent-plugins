@@ -10,6 +10,7 @@ Usage:
   checks.py manifest ROOT [--hash]
   checks.py manifest-preserved OLD NEW [--moved OLDPATH=NEWPATH]... [--updated PATH|/KEY/PATH]...
   checks.py device-hashes --device ID --map FILE
+  checks.py game-lists --device ID [--roms PATH]
   checks.py delta SOURCE TARGET [--exclude NAME]... [--since YYYY-MM-DD] [--list FILE]
 
 mounted     The library root exists and, when given, its volume is a mount point.
@@ -37,6 +38,9 @@ device-hashes
             file, read through snapshot.py's backend for the profile device,
             must have the same SHA-256 as its local file. Contents are never
             printed.
+game-lists  Every game named in the device's ES-DE gamelists and custom
+            collections exists under its ROM folder (the profile's `paths.roms`,
+            or --roms), so a renamed or replaced game leaves no stale entry.
 delta       Source files the target lacks, holds at a different size, or that
             changed since --since (local midnight). Only metadata is read at
             the target, so online-only cloud files are never downloaded.
@@ -48,9 +52,11 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import struct
 import sys
 import unicodedata
+import xml.sax.saxutils
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gaming_profile  # noqa: E402
@@ -425,6 +431,48 @@ def device_hashes(args):
     return report, failure if summary["mismatch"] or summary["missing"] else None
 
 
+# game-lists -------------------------------------------------------------------
+
+QUOTES = {"&quot;": '"', "&apos;": "'"}
+
+
+def game_lists(args):
+    """Find gamelist and collection entries whose game is not in the device's ROM folder."""
+    profile = gaming_profile.load()
+    if gaming_profile.validate(profile):
+        raise CheckError("profile is invalid; run gaming_profile.py validate")
+    device = profile["devices"].get(args.device)
+    if device is None:
+        raise CheckError(f"unknown device {args.device}")
+    home, roms = device.get("frontend", {}).get("home"), args.roms or device.get("paths", {}).get("roms")
+    if not home or not roms:
+        raise CheckError(f"device {args.device} needs frontend.home and paths.roms (or --roms)")
+    backend = snapshot.backend_for(device)
+    home, roms = (snapshot.expand_home(path, backend).rstrip("/") for path in (home, roms))
+    folders = [f"{home}/gamelists", f"{home}/collections"]
+    present = [folder for folder, real in zip(folders, backend.realpaths(folders)) if real]
+    entries = []
+    for path in sorted(backend.files(present)):
+        name = os.path.basename(path)
+        if name != "gamelist.xml" and not name.endswith(".cfg") or _is_metadata(name):
+            continue
+        text = backend.read(path).decode("utf-8")
+        if name == "gamelist.xml":
+            system = os.path.basename(os.path.dirname(path))
+            entries += [(path, f"{roms}/{system}/{xml.sax.saxutils.unescape(raw, QUOTES)[2:]}"
+                         if raw.startswith("./") else xml.sax.saxutils.unescape(raw, QUOTES))
+                        for raw in re.findall(r"<path>([^<]*)</path>", text)]
+        else:
+            entries += [(path, line.replace("%ROMPATH%", roms)) for line in text.splitlines() if line.strip()]
+    if not entries:
+        raise CheckError(f"no game list entries under {home}")
+    games = sorted({game for _, game in entries})
+    real = {game: there for batch in snapshot._batches(games) for game, there in zip(batch, backend.realpaths(batch))}
+    stale = [{"list": path, "game": game} for path, game in entries if not real[game]]
+    report = {"device": args.device, "roms": roms, "entries": len(entries), "stale": stale}
+    return report, f"{len(stale)} of {len(entries)} game list entries have no game" if stale else None
+
+
 # delta ------------------------------------------------------------------------
 
 def delta(args):
@@ -498,6 +546,10 @@ def main(argv=None):
     hashes.add_argument("--device", required=True, metavar="ID")
     hashes.add_argument("--map", required=True, metavar="FILE")
     hashes.set_defaults(run=device_hashes)
+    lists = commands.add_parser("game-lists")
+    lists.add_argument("--device", required=True, metavar="ID")
+    lists.add_argument("--roms", metavar="PATH")
+    lists.set_defaults(run=game_lists)
     changes = commands.add_parser("delta")
     changes.add_argument("source")
     changes.add_argument("target")

@@ -49,7 +49,8 @@ Update the ledger after each stage. A failed check stops the stages that depend 
    4. For each staged top-level folder, run `sync_tree.py <run>/files/<folder> <root>/<folder> <run>/evidence/<folder>.json --apply`; when a replacement was approved, add `--preserve-conflicts --recovery-root "<root>/Recovery/Previous Library Files"`. The run folder itself is never copied.
    5. Copy `library-manifest.json` to `<run>/manifest-before.json`. Then update the manifest in its existing shape, marking verified items and gaps separately and never inventing provenance.
    6. Run `checks.py manifest-preserved <run>/manifest-before.json <root>/library-manifest.json`, adding `--updated <file>` for each replaced file and `--moved <old>=<new>` for each rename. Then run `checks.py manifest <root> --hash`.
-   7. Never delete original art or backup copies to consolidate.
+   7. When a game is renamed, replaced or moved into a folder, rename it in every game list that names it: each device's gamelists and custom collections, their `Frontends/` copies, and any game server's own `gamelist.xml`. Device files wait for a stopped frontend. Then run `checks.py game-lists --device ID` per device.
+   8. Never delete original art or backup copies to consolidate.
 6. **Install** (opt-in only). Follow `references/device-install.md`: the reviewer gate on the install plan before writing, then `checks.py device-hashes`, a gamelist play-history comparison and the baseline drift check after writing. Report runtime as observed or pending; a launch command is not proof.
 7. **Collections and backups.** If the profile enables collection upkeep or backup targets, run the `sync` workflow for the new games. Edits waiting on a stopped frontend stay in `Prepared/` and are reported as pending, not current.
 
