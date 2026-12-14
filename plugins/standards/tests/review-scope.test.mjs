@@ -38,9 +38,11 @@ test("review map pins merge base, handles unusual paths, does not emit contents 
   assert.match(result.stdout, /2 paths, 1 binary/);
   assert.doesNotMatch(result.stdout, /private-content|unrelated/);
   for (let i = 0; i < 100; i++) writeFileSync(join(cwd, "long-path-for-truncation-" + i), "data");
+  writeFileSync(join(cwd, "zz-dry-run.ts"), "data");
   commit();
   const large = scope(common, "HEAD");
   assert.match(large.stdout, /Truncated:/);
+  assert.match(large.stdout, /PARITY:/);
   assert.ok(large.stdout.length < 2700);
   assert.equal(git("status", "--porcelain"), "");
 });

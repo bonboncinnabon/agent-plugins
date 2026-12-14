@@ -45,7 +45,11 @@ async function sessionGuidance(pluginRoot, includeGit, repositoryRoot) {
   if (guidance.length > SESSION_LIMIT) {
     throw new Error(`Session guidance exceeds ${SESSION_LIMIT} characters; commandments must not be truncated`);
   }
-  const hint = reminder(repositoryRoot);
+  const selector = path.join(pluginRoot, "skills/review-once/checks.mjs");
+  const hint = [
+    reminder(repositoryRoot),
+    `For behavior changes only, before handoff run once: node '${selector.replaceAll("'", "'\\''")}' <changed paths> [--symbols <changed identifiers>]. Quote known names literally. Confirm risks in the diff. Up to two extra checks per change, reuse evidence, retest each failure once after a fix then report blockers. No automatic review or retry loop. Required repo checks still apply.`,
+  ].filter(Boolean).join("\n");
   const combined = hint ? guidance + "\n\n" + hint : guidance;
   return combined.length <= SESSION_LIMIT ? combined : guidance;
 }

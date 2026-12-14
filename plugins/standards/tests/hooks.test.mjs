@@ -85,6 +85,7 @@ test("Claude and Codex startup, resume, and clear sessions contain commandments 
         assert.match(guidance, new RegExp(`C${String(index).padStart(2, "0")}\\.`));
       }
       assert.match(guidance, /## Supporting rule index/);
+      assert.equal(guidance.split("checks.mjs").length, 2);
       assert(!guidance.includes("## Working context"));
       assert(guidance.length <= 7_000);
       assert.deepEqual(Object.keys(response.hookSpecificOutput).sort(), ["additionalContext", "hookEventName"]);

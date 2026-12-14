@@ -50,6 +50,14 @@ not a Stop hook or a sandbox. Keep the reviewer read-only. Require a changed lin
 reachable failure or explicit rule, and a way to verify it. Ask for verification
 of named issues separately. There is no automatic fix or resubmission.
 
+For implementation, run `node skills/review-once/checks.mjs src/main.rs --symbols getDisplayScale`
+from the plugin directory with known changed names. It suggests zero to two checks
+for preview accuracy, recovery, integration contracts, platform differences or UI
+state. Generic names can miss risks. Confirm relevance in the diff and reuse tests.
+Retest a failure once after a fix, then report any remaining blocker. These are
+agent instructions. Only the suggestion cap is enforced by the selector.
+Static review gets the same hints in its existing path budget without running tests.
+
 `plannotator-manual` opens an existing plan or a Git diff for human feedback
 only on request. Install the Plannotator CLI separately. No Inbox, account or
 extra integration is required. Both skills also work as ordinary skill folders
