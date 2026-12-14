@@ -54,3 +54,8 @@ of named issues separately. There is no automatic fix or resubmission.
 only on request. Install the Plannotator CLI separately. No Inbox, account or
 extra integration is required. Both skills also work as ordinary skill folders
 in hosts without a plugin marketplace. Use one delivery mechanism per host.
+
+Use `dev-tools` for optional ast-grep, Difftastic, Playwright CLI, Portless
+and existing build runners. The skill uses tools on PATH and does not install
+binaries or select an agent. Keep host names and machine-specific build
+credentials outside the plugin.

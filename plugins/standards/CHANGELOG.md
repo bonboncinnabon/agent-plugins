@@ -5,6 +5,7 @@
 ### Added
 
 - Opt-in single-pass review and local Plannotator skills. No new hooks.
+- Added provider-independent developer tool guidance for local verification and remote builds.
 
 Release tag: `standards--v0.2.0`.
 
