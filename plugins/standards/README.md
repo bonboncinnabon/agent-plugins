@@ -41,3 +41,16 @@ With `extends: "default"`, repository rules add to or override supporting defaul
 
 Version 1 supports macOS and Linux with Node 22. It is language-neutral and does
 not run formatters, compilers, linters, regex security scans, or an MCP server.
+
+## Optional review tools
+
+Request `review-once BASE HEAD` in a fresh thread with the actual acceptance
+criteria. Use pinned commits in a clean checkout. This is an AI review instruction,
+not a Stop hook or a sandbox. Keep the reviewer read-only. Require a changed line,
+reachable failure or explicit rule, and a way to verify it. Ask for verification
+of named issues separately. There is no automatic fix or resubmission.
+
+`plannotator-manual` opens an existing plan or a Git diff for human feedback
+only on request. Install the Plannotator CLI separately. No Inbox, account or
+extra integration is required. Both skills also work as ordinary skill folders
+in hosts without a plugin marketplace. Use one delivery mechanism per host.
