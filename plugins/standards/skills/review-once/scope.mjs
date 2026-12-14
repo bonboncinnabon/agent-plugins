@@ -1,3 +1,4 @@
+import { selectChecks } from "./checks.mjs";
 import { execFileSync } from "node:child_process";
 
 function git(...args) {
@@ -15,11 +16,14 @@ try {
   console.log(`base ${base} head ${head} merge-base ${common}`);
   const text = rows.filter(row => !row.startsWith("-\t-\t"));
   console.log(`${rows.length} paths, ${rows.length - text.length} binary. Renames count as delete + add.`);
-  let remaining = 2400;
+  const paths = text.map(row => row.split("\t").slice(2).join("\t"));
+  const hints = selectChecks(paths);
+  for (const hint of hints) console.log(hint);
+  let remaining = 2400 - hints.join("\n").length - hints.length;
   let shown = 0;
   for (const row of text) {
-    const [added, removed, ...path] = row.split("\t");
-    const line = `+${added} -${removed} ${JSON.stringify(path.join("\t"))}`;
+    const [added, removed] = row.split("\t");
+    const line = `+${added} -${removed} ${JSON.stringify(paths[shown])}`;
     if (line.length + 1 > remaining) break;
     console.log(line);
     remaining -= line.length + 1;

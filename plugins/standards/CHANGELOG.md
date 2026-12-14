@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0] - 2026-12-15
+
+### Added
+
+- Shared, bounded change-specific verification hints for implementation and static review. No new hooks, model calls or test execution by the selector.
+
+Release tag: `standards--v0.5.0`.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added
