@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-12-15
+
+### Added
+
+- Read-only project reconciliation and release outcomes across owned repositories with optional local snapshot comparison.
+
+Release tag: `standards--v0.4.0`.
+
 ## [0.3.0] - 2026-12-15
 
 ### Added

@@ -3,17 +3,24 @@ import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-export function repository(config, origin) {
-  const match = /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([\w-]+)\/([\w.-]+?)(?:\.git)?\/?$/i.exec(origin);
-  if (!match || !/^[a-z0-9-]+$/i.test(config.owner) || typeof config.owner !== "string" ||
-      match[1].toLowerCase() !== config.owner.toLowerCase() || /^\.+$/.test(match[2]) ||
+function validate(config) {
+  if (typeof config?.owner !== "string" || !/^[a-z0-9-]+$/i.test(config.owner) ||
       !Number.isSafeInteger(config.project) || config.project < 1 || !/^PVT_[\w-]+$/.test(config.id)) {
-    throw Error("Expected a configured personal GitHub origin and a pinned project");
+    throw Error("Expected a personal account and pinned project");
   }
-  return { owner: config.owner, project: config.project, id: config.id, repo: match[2] };
+  return {owner: config.owner, project: config.project, id: config.id};
 }
 
-export function context(cwd) {
+export function repository(config, origin) {
+  const board = validate(config);
+  const match = /^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([\w-]+)\/([\w.-]+?)(?:\.git)?\/?$/i.exec(origin);
+  if (!match || match[1].toLowerCase() !== board.owner.toLowerCase() || /^\.+$/.test(match[2])) {
+    throw Error("Expected a configured personal GitHub origin");
+  }
+  return { ...board, repo: match[2] };
+}
+
+export function settings() {
   const file = join(homedir(), ".config", "standards", "project.json");
   let config;
   try {
@@ -21,6 +28,11 @@ export function context(cwd) {
   } catch {
     throw Error("Missing or invalid personal project config");
   }
+  return validate(config);
+}
+
+export function context(cwd) {
+  const config = settings();
   const origin = execFileSync("git", ["remote", "get-url", "origin"], {
     cwd, encoding: "utf8", timeout: 750, stdio: ["ignore", "pipe", "ignore"],
   });

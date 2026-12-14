@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "standards",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Portable engineering commandments and low-noise lifecycle guidance for Claude Code and Codex.",
   "author": { "name": "Avishek Biswas" },
   "repository": "https://github.com/bonboncinnabon/bonboncinnabon",
@@ -40,6 +40,12 @@
         "displayName": "Project Track",
         "shortDescription": "Track issues, hierarchy and outcomes on a private project",
         "defaultPrompt": "Use $project-track to preview the current task on my GitHub project."
+      },
+      {
+        "name": "project-outcomes",
+        "displayName": "Project Outcomes",
+        "shortDescription": "Report release quality and missed personal project tracking",
+        "defaultPrompt": "Use $project-outcomes to report 7-day and 30-day outcomes and tracking gaps."
       },
       {
         "name": "dev-tools",
