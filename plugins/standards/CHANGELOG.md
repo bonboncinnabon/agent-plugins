@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0] - 2026-12-14
+
+### Added
+
+- Opt-in single-pass review and local Plannotator skills. No new hooks.
+- Added provider-independent developer tool guidance for local verification and remote builds.
+
+Release tag: `standards--v0.2.0`.
+
 ## [0.1.2] - 2026-07-31
 
 ### Added

@@ -1,7 +1,7 @@
 {
   "name": "standards",
   "displayName": "Standards",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Portable engineering commandments and low-noise lifecycle guidance for Claude Code and Codex.",
   "author": {
     "name": "Avishek Biswas"
