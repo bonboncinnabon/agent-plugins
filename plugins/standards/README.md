@@ -81,3 +81,25 @@ Only add `--apply` to commit the proposed board and private repository changes.
 This may create missing labels. Public edits, new issues and outcome markers
 require separate approval. Remove the config to opt out. Concurrent updates
 are verified but GitHub does not provide a transaction across these operations.
+
+### Project outcomes
+
+The [project-outcomes skill](skills/project-outcomes/SKILL.md) reads GitHub
+metadata for all active owned non-fork repos visible to gh. It scans history
+without checking out repositories. Board checks omit archived cards and bots.
+A linked PR can be represented by its issue. Missing parent cards, ambiguous
+metadata, recent merges and stale statuses need review. No fixes run automatically.
+
+Run `node skills/project-outcomes/outcomes.mjs` from the plugin directory.
+Append `--csv` for grouped rates. The optional `--daily` mode stores only
+aggregate results and gap identifiers under `~/.config/standards/outcomes-PROJECT_ID.json`.
+A single external scheduler can invoke this mode. Ordinary reports do not
+advance the baseline. Remove the snapshot to reset it.
+
+Use a standalone Shipped line with a UTC calendar date on one canonical
+feature, and a Defect-of line on one confirmed bug per root cause. Workflow
+is optional. Found defaults to bug creation. Windows include the release day
+and exclude day 7 or 30 respectively. A feature enters the denominator after
+the whole window has elapsed. The report cannot detect unreported defects.
+Offline JSON is an array of records with repo, number, created_at (UTC date),
+labels (strings) and body. Use a point-in-time export for historical reports.
