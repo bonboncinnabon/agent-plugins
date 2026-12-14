@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "standards",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Portable engineering commandments and low-noise lifecycle guidance for Claude Code and Codex.",
   "author": { "name": "Avishek Biswas" },
   "repository": "https://github.com/bonboncinnabon/bonboncinnabon",
@@ -34,6 +34,12 @@
         "displayName": "Plannotator Manual",
         "shortDescription": "Open a local plan or diff for manual annotation",
         "defaultPrompt": "Use $plannotator-manual to annotate a local plan or diff."
+      },
+      {
+        "name": "project-track",
+        "displayName": "Project Track",
+        "shortDescription": "Track issues, hierarchy and outcomes on a private project",
+        "defaultPrompt": "Use $project-track to preview the current task on my GitHub project."
       },
       {
         "name": "dev-tools",
