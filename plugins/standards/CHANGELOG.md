@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0] - 2026-12-15
+
+### Added
+
+- Opt-in GitHub project tracking for owned repositories, with a local session reminder, private board updates, sub-issues, labels and approval gates for outcome tracking.
+
+Release tag: `standards--v0.3.0`.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

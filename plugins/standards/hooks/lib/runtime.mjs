@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { adaptPayload, nativeResponse } from "./adapters.mjs";
+import { reminder } from "../../skills/project-track/config.mjs";
 import { compactGitContext } from "./git-context.mjs";
 import { resolveStandards } from "./resolver.mjs";
 import { readDeliveryState, recordDelivered } from "./state.mjs";
@@ -44,7 +45,9 @@ async function sessionGuidance(pluginRoot, includeGit, repositoryRoot) {
   if (guidance.length > SESSION_LIMIT) {
     throw new Error(`Session guidance exceeds ${SESSION_LIMIT} characters; commandments must not be truncated`);
   }
-  return guidance;
+  const hint = reminder(repositoryRoot);
+  const combined = hint ? guidance + "\n\n" + hint : guidance;
+  return combined.length <= SESSION_LIMIT ? combined : guidance;
 }
 
 export async function handleEvent(host, payload, { pluginRoot, env = process.env } = {}) {

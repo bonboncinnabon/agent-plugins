@@ -59,3 +59,25 @@ Use `dev-tools` for optional ast-grep, Difftastic, Playwright CLI, Portless
 and existing build runners. The skill uses tools on PATH and does not install
 binaries or select an agent. Keep host names and machine-specific build
 credentials outside the plugin.
+
+## Personal GitHub Projects (opt-in)
+
+Create `~/.config/standards/project.json` on each participating personal machine.
+Use the exact owner login, personal project number and node ID from
+`gh project view NUMBER --owner LOGIN --format json`.
+
+```json
+{"owner":"example","project":1,"id":"PVT_replace_with_actual_id"}
+```
+
+Use a private board with Backlog, Ready, In progress, Verifying and Shipped.
+Disable automatic shipping on close or merge and automatic issue closure.
+Node 22 and authenticated gh with project and repository access are required.
+Session start reads local config and origin only. The lead agent calls the
+[project-track skill](skills/project-track/SKILL.md) at task boundaries.
+Hosts without hooks can load this skill directly. Preview from a checkout with
+`node /absolute/path/to/skills/project-track/track.mjs 123 --kind feature`.
+Only add `--apply` to commit the proposed board and private repository changes.
+This may create missing labels. Public edits, new issues and outcome markers
+require separate approval. Remove the config to opt out. Concurrent updates
+are verified but GitHub does not provide a transaction across these operations.
