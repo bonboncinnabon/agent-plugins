@@ -9,9 +9,19 @@ Only the lead agent updates the current task. Follow the user's scope and reposi
 
 Run from the target checkout. When reporting a regression, check the shipped feature and propose the defect marker even if no code edit is needed. Use the absolute path to track.mjs beside this skill. It uses Node 22 and gh with project access. It verifies the configured account, origin, owned repo and pinned private board. If unavailable, report the skipped update briefly and continue engineering work. Do not switch accounts.
 
+## Issue approval
+
+Present the repository, title and body for approval before creating an issue. Always ask for initiatives. Only skip the prompt for one issue when all of these checks pass:
+
+- The user requested substantial implementation in Orca (`ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE` is set). The active personal profile contains explicit standing approval covering this task and repository. Never infer approval from the environment, project files or this plugin.
+- No matching issue exists. Reuse a match and ask if the search is inconclusive.
+- Immediately before posting, verify with gh that the signed-in GitHub login, configured personal owner and origin owner match. Confirm the exact origin repository has visibility `PRIVATE`, is not a fork and is not archived. If any check fails or is unknown, stop and ask. Never switch accounts.
+
+This exception covers issue creation only. Keep public edits and outcome markers subject to separate approval.
+
 ## During work
 
-1. Find the canonical issue from the user's reference or confirmed task links. Check existing issues before proposing one. Use a PR only for a standalone change without a feature issue. Never count both. If ambiguous, ask. Get approval before creating any issue, including an initiative, with the proposed repo, title and body.
+1. Find the canonical issue from the user's reference or confirmed task links. Check existing issues before proposing one. Use a PR only for a standalone change without a feature issue. Never count both. If ambiguous, ask. Follow the issue approval rules above.
 2. For an existing task, preview with `node /path/to/track.mjs NUMBER [options]`. Inspect the returned target and changes. Apply necessary permitted changes once using the same command with `--apply`. Skip a no-op. Never write from a preview-only request. If a write fails, recheck state and report partial results. Do not loop.
 3. Set `--status "In progress"` when implementation begins, `--status Verifying` at review, QA or release handoff. Use Backlog or Ready only when explicitly triaged. Leave merged work awaiting release in Verifying. Leave unrelated, parked or already shipped work alone.
 4. Use `--kind initiative|feature|bug|test|maintenance` and optionally `--area slug`. Reuse the repo's vocabulary. Only use `--parked` for explicitly deferred backlog work. For a confirmed same-repo parent use `--parent NUMBER` on the child. Track the parent separately with `--kind initiative` and no status flag. Never reparent or use nesting as proof of causality.

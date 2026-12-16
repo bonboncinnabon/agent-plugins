@@ -86,8 +86,9 @@ Session start reads local config and origin only. The lead agent calls the
 Hosts without hooks can load this skill directly. Preview from a checkout with
 `node /absolute/path/to/skills/project-track/track.mjs 123 --kind feature`.
 Only add `--apply` to commit the proposed board and private repository changes.
-This may create missing labels. Public edits, new issues and outcome markers
-require separate approval. Remove the config to opt out. Concurrent updates
+This may create missing labels. Ask before public edits, new issues and outcome
+markers. Only the [issue approval exception](skills/project-track/SKILL.md#issue-approval)
+can use explicit personal profile approval for a private implementation issue in Orca. Remove the config to opt out. Concurrent updates
 are verified but GitHub does not provide a transaction across these operations.
 
 ### Project outcomes

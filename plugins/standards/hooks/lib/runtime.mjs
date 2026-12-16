@@ -34,7 +34,7 @@ async function commandments(pluginRoot) {
   return (await readFile(path.join(pluginRoot, "standards/commandments.md"), "utf8")).trim();
 }
 
-async function sessionGuidance(pluginRoot, includeGit, repositoryRoot) {
+async function sessionGuidance(pluginRoot, includeGit, repositoryRoot, env) {
   const tenets = await commandments(pluginRoot);
   const registry = JSON.parse(await readFile(path.join(pluginRoot, "standards/registry.json"), "utf8"));
   const index = registry.rules.map((rule) => `- ${rule.id}: ${rule.summary}`).join("\n");
@@ -47,7 +47,7 @@ async function sessionGuidance(pluginRoot, includeGit, repositoryRoot) {
   }
   const selector = path.join(pluginRoot, "skills/review-once/checks.mjs");
   const hint = [
-    reminder(repositoryRoot),
+    reminder(repositoryRoot, env),
     `For behavior changes only, before handoff run once: node '${selector.replaceAll("'", "'\\''")}' <changed paths> [--symbols <changed identifiers>]. Quote known names literally. Confirm risks in the diff. Up to two extra checks per change, reuse evidence, retest each failure once after a fix then report blockers. No automatic review or retry loop. Required repo checks still apply.`,
   ].filter(Boolean).join("\n");
   const combined = hint ? guidance + "\n\n" + hint : guidance;
@@ -59,7 +59,7 @@ export async function handleEvent(host, payload, { pluginRoot, env = process.env
   const event = adaptPayload(host, payload, repositoryRoot);
   if (!event) return null;
   if (event.lifecycle === "session") {
-    return nativeResponse(event, await sessionGuidance(pluginRoot, event.source === "compact", repositoryRoot));
+    return nativeResponse(event, await sessionGuidance(pluginRoot, event.source === "compact", repositoryRoot, env));
   }
   if (event.lifecycle === "subagent") {
     return nativeResponse(event, await commandments(pluginRoot));

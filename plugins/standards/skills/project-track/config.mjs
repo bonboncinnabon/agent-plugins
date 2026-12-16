@@ -39,10 +39,15 @@ export function context(cwd) {
   return repository(config, origin.trim());
 }
 
-export function reminder(cwd) {
+export function issueApprovalReminder(env) {
+  if (!env.ORCA_CLI_COMMAND && !env.ORCA_TERMINAL_HANDLE) return "Ask before creating issues.";
+  return "Ask before creating issues unless the personal profile explicitly preapproves the requested substantial implementation and you verify all project-track conditions, including a matching account and an owned private repository that is not a fork.";
+}
+
+export function reminder(cwd, env = process.env) {
   try {
     context(cwd);
-    return "Use the project-track skill on implementation start, review handoff, confirmed defect or release. Track only the current task. Ask before creating issues, public edits or publishing outcome markers. No writes for read-only tasks.";
+    return `Use the project-track skill on implementation start, review handoff, confirmed defect or release. Track only the current task. ${issueApprovalReminder(env)} Ask before public edits or publishing outcome markers. No writes for read-only tasks.`;
   } catch {
     return "";
   }

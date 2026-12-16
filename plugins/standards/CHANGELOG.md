@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1] - 2026-12-17
+
+### Fixed
+
+- Project tracking respects explicit standing approval in a personal Orca profile for a requested implementation issue after verifying the private repository and account.
+
+Release tag: `standards--v0.5.1`.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added
