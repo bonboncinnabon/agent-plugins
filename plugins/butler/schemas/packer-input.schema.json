@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/bonboncinnabon/bonboncinnabon/blob/main/plugins/butler/schemas/packer-input.schema.json",
+  "$id": "https://github.com/bonboncinnabon/agent-plugins/blob/main/plugins/butler/schemas/packer-input.schema.json",
   "version": "0.3.1",
   "$comment": "Versioned with the butler plugin release (plugins/butler/CHANGELOG.md). Content unchanged since 0.2.0; $id corrected in 0.3.1. Personal chunks never reach the packer, so there is intentionally no `context` field here.",
   "title": "Butler packer input",
