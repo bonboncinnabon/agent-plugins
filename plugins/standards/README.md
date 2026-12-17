@@ -84,10 +84,15 @@ Node 22 and authenticated gh with project and repository access are required.
 Session start reads local config and origin only. The lead agent calls the
 [project-track skill](skills/project-track/SKILL.md) at task boundaries.
 Hosts without hooks can load this skill directly. Preview from a checkout with
-`node /absolute/path/to/skills/project-track/track.mjs 123 --kind feature`.
+`node /absolute/path/to/skills/project-track/track.mjs 123 --kind feature --estimate 3`.
 Only add `--apply` to commit the proposed board and private repository changes.
-This may create missing labels. Public edits, new issues and outcome markers
-require separate approval. Remove the config to opt out. Concurrent updates
+Use an existing numeric Estimate field. Choose 1, 2, 3 or 5 before adding an
+issue or updating an unsized one. The skill gives examples. A preview with
+`estimateRequired: true` needs another preview with `--estimate N` before apply.
+Only `--reestimate --estimate N` replaces a saved estimate. Apply rereads the
+card to verify the result. Missing or incompatible fields block issue updates.
+Apply may create missing labels. New issues require authorization. Public edits
+and outcome markers require separate approval. Remove the config to opt out. Concurrent updates
 are verified but GitHub does not provide a transaction across these operations.
 
 ### Project outcomes

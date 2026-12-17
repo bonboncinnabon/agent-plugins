@@ -24,7 +24,8 @@ const fields = `
   id number state __typename
   labels(first:100){nodes{name} pageInfo{hasNextPage}}
   projectItems(first:100,includeArchived:true){
-    nodes{id isArchived project{id} fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}}}
+    nodes{id isArchived project{id} fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}}
+      estimate:fieldValueByName(name:"Estimate"){... on ProjectV2ItemFieldNumberValue{number}}}
     pageInfo{hasNextPage}
   }`;
 
@@ -34,6 +35,7 @@ function inspect(call, config, request) {
     viewer{login}
     user(login:$owner){projectV2(number:$project){
       id public viewerCanUpdate field(name:"Status"){... on ProjectV2SingleSelectField{id options{id name}}}
+      estimate:field(name:"Estimate"){... on ProjectV2Field{id dataType}}
     }}
     repository(owner:$owner,name:$repo){
       nameWithOwner visibility isArchived isFork
@@ -63,8 +65,10 @@ export function track(config, request, call = api) {
   const base = "repos/" + config.owner + "/" + config.repo;
   const initial = inspect(call, config, request);
   const { changes, item } = initial;
-  const result = { target: base + "#" + item.number, status: initial.status, changes };
+  const result = { target: base + "#" + item.number, status: initial.status,
+    estimate: initial.estimate, estimateRequired: initial.estimateRequired, changes };
   if (!request.apply) return { preview: true, ...result };
+  if (initial.estimateRequired) throw Error("Preview with --estimate 1, 2, 3 or 5 before applying");
   if (changes.parent) {
     number(item.fullDatabaseId);
     call(base + "/issues/" + changes.parent + "/sub_issues", "-X", "POST",
@@ -77,10 +81,22 @@ export function track(config, request, call = api) {
       addProjectV2ItemById(input:{projectId:$board,contentId:$content}){item{id}}
     }`, { board: config.id, content: item.id }).addProjectV2ItemById.item.id;
   }
+  let expected = initial.estimate;
+  if (changes.estimate) {
+    const fresh = inspect(call, config, request);
+    const { field, value } = changes.estimate;
+    if (fresh.cardId !== card || fresh.estimate !== initial.estimate || fresh.changes.estimate?.field !== field) {
+      throw Error("Card or Estimate changed. Preview again");
+    }
+    graph(call, `mutation($board:ID!,$card:ID!,$field:ID!,$value:Float!){
+      updateProjectV2ItemFieldValue(input:{projectId:$board,itemId:$card,fieldId:$field,value:{number:$value}}){projectV2Item{id}}
+    }`, { board: config.id, card, field, value });
+    expected = value;
+  }
   if (changes.status) {
     // Re-read after the project's item-added workflow and before moving an existing card.
     const fresh = inspect(call, config, request);
-    if (fresh.cardId !== card) throw Error("Card changed or is still syncing. Preview again");
+    if (fresh.cardId !== card || fresh.estimate !== expected) throw Error("Card or Estimate changed or is still syncing. Preview again");
     if (fresh.changes.status) {
       const { field, option } = fresh.changes.status;
       graph(call, `mutation($board:ID!,$card:ID!,$field:ID!,$option:String!){
@@ -90,16 +106,17 @@ export function track(config, request, call = api) {
   }
   const after = inspect(call, config, request);
   const remaining = after.changes;
-  if (remaining.addCard || remaining.labels.length || remaining.parent || remaining.status) {
+  if (after.cardId !== card || after.estimate !== expected || remaining.addCard || remaining.labels.length || remaining.parent || remaining.status) {
     throw Error("Changes may be partial or syncing. Preview before retrying");
   }
-  return { ...result, status: after.status, verified: true };
+  return { ...result, status: after.status, estimate: after.estimate, verified: true };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const string = { type: "string" };
     const { values, positionals } = parseArgs({ allowPositionals: true, options: {
+      estimate: string, reestimate: { type: "boolean" },
       kind: string, area: string, parent: string, status: string, parked: { type: "boolean" }, apply: { type: "boolean" },
     } });
     if (positionals.length !== 1) throw Error("Supply one existing issue or PR number");

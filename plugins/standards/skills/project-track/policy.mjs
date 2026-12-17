@@ -24,6 +24,20 @@ export function plan(config, data, request) {
   if (card?.isArchived) throw Error("Archived card needs manual review");
   const status = card?.fieldValueByName?.name;
   const changes = { addCard: !card, labels: [], pending: [] };
+  const estimate = card?.estimate?.number ?? null;
+  const value = request.estimate;
+  if (value !== undefined && ![1, 2, 3, 5].some(n => value === n || value === String(n))) {
+    throw Error("Use --estimate 1, 2, 3 or 5");
+  }
+  if (request.reestimate && value === undefined) throw Error("--reestimate requires --estimate");
+  if (item.__typename === "Issue") {
+    if (board.estimate?.dataType !== "NUMBER" || !board.estimate.id) throw Error("Missing numeric Estimate field");
+    if (card && card.estimate !== null && !Number.isFinite(estimate)) throw Error("Incomplete Estimate metadata");
+    if (value !== undefined && (estimate === null || request.reestimate) && estimate !== Number(value)) {
+      changes.estimate = { field: board.estimate.id, value: Number(value) };
+    }
+  } else if (value !== undefined) throw Error("Estimate applies only to issues");
+  const estimateRequired = item.__typename === "Issue" && estimate === null && !changes.estimate;
   const target = request.status;
   if (target && !stages.includes(target)) throw Error("Use Backlog, Ready, In progress or Verifying. Shipping requires approval");
   if (target && target !== status) {
@@ -63,5 +77,5 @@ export function plan(config, data, request) {
       else changes.pending.push("Approve parent #" + parent.number);
     }
   }
-  return { cardId: card?.id, status, changes };
+  return { cardId: card?.id, status, estimate, estimateRequired, changes };
 }
