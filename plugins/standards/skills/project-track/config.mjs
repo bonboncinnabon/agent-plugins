@@ -42,7 +42,7 @@ export function context(cwd) {
 export function reminder(cwd) {
   try {
     context(cwd);
-    return "Use the project-track skill on implementation start, review handoff, confirmed defect or release. Track only the current task. Ask before creating issues, public edits or publishing outcome markers. No writes for read-only tasks.";
+    return "Use the project-track skill at issue creation, implementation start, review handoff, confirmed defect or release. Size new or unsized issues with numeric Estimate before applying. Track only the current task. Confirm authorization before creating issues. Ask before public edits or publishing outcome markers. No writes for read-only tasks.";
   } catch {
     return "";
   }
