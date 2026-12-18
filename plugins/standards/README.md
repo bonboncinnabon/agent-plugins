@@ -91,7 +91,8 @@ issue or updating an unsized one. The skill gives examples. A preview with
 `estimateRequired: true` needs another preview with `--estimate N` before apply.
 Only `--reestimate --estimate N` replaces a saved estimate. Apply rereads the
 card to verify the result. Missing or incompatible fields block issue updates.
-Apply may create missing labels. New issues require authorization. Public edits
+Apply may create missing labels. For new issues, follow the
+[issue approval rules](skills/project-track/SKILL.md#issue-approval). Public edits
 and outcome markers require separate approval. Remove the config to opt out. Concurrent updates
 are verified but GitHub does not provide a transaction across these operations.
 
