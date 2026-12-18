@@ -1,0 +1,30 @@
+{
+  "name": "learnings",
+  "version": "0.1.0",
+  "description": "Find prior evidence, record decisions and revisit research in the repository's own Markdown.",
+  "author": {
+    "name": "bonboncinnabon"
+  },
+  "repository": "https://github.com/bonboncinnabon/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "documentation",
+    "decisions"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Learnings",
+    "shortDescription": "Keep repository research useful as evidence changes.",
+    "longDescription": "Discover the local documentation workflow, look up evidence, capture reusable lessons and refresh individual findings while preserving their history.",
+    "developerName": "bonboncinnabon",
+    "category": "Productivity",
+    "capabilities": [
+      "Research discovery",
+      "Evidence lookup",
+      "Lesson capture",
+      "Research refresh"
+    ],
+    "defaultPrompt": "Find what this repository already knows about my question."
+  }
+}

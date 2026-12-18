@@ -21,5 +21,6 @@ Current intended tags:
 - `butler--v0.11.0`
 - `standards--v0.5.0`
 - `gaming--v0.1.0`
+- `learnings--v0.1.0`
 
 Never reuse or move a published tag. Release a corrected patch version instead.
