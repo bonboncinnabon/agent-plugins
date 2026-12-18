@@ -3,6 +3,10 @@
 Marketplace-level changes: plugin additions, structure, and conventions. Each
 plugin keeps its own changelog (e.g. `plugins/butler/CHANGELOG.md`).
 
+## Unreleased
+
+- Added Learnings 0.1.0 for maintaining Markdown research on Claude and Codex.
+
 ## 2026-08-21
 
 ### Added

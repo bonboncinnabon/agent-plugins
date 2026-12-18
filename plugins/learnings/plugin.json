@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "name": "learnings",
+  "version": "0.1.0",
+  "description": "Find prior evidence, record decisions and revisit research in the repository's own Markdown.",
+  "author": { "name": "bonboncinnabon" },
+  "repository": "https://github.com/bonboncinnabon/agent-plugins",
+  "license": "MIT",
+  "category": "Productivity",
+  "tags": ["research", "documentation", "decisions"],
+  "hosts": ["claude", "codex"],
+  "components": {
+    "skills": [
+      {
+        "name": "init",
+        "displayName": "Initialize Learnings",
+        "shortDescription": "Discover existing research or propose a new Markdown index",
+        "defaultPrompt": "Use $init to find this repository's research conventions and propose any missing setup."
+      },
+      {
+        "name": "lookup",
+        "displayName": "Look Up Learnings",
+        "shortDescription": "Find current and contrary evidence with source references",
+        "defaultPrompt": "Use $lookup to find prior findings and counterexamples for my question."
+      },
+      {
+        "name": "capture",
+        "displayName": "Capture Learnings",
+        "shortDescription": "Record a spike, decision or incident lesson with its limits",
+        "defaultPrompt": "Use $capture to document what we learned and how to reproduce it."
+      },
+      {
+        "name": "refresh",
+        "displayName": "Refresh Learnings",
+        "shortDescription": "Recheck a finding against new evidence and retain its history",
+        "defaultPrompt": "Use $refresh to reassess this finding and flag unresolved conflicts."
+      }
+    ],
+    "commands": [],
+    "hooks": null
+  },
+  "interface": {
+    "displayName": "Learnings",
+    "shortDescription": "Keep repository research useful as evidence changes.",
+    "longDescription": "Discover the local documentation workflow, look up evidence, capture reusable lessons and refresh individual findings while preserving their history.",
+    "developerName": "bonboncinnabon",
+    "capabilities": ["Research discovery", "Evidence lookup", "Lesson capture", "Research refresh"],
+    "defaultPrompt": "Find what this repository already knows about my question."
+  }
+}

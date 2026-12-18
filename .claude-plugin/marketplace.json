@@ -81,6 +81,18 @@
         "backup",
         "library"
       ]
+    },
+    {
+      "name": "learnings",
+      "version": "0.1.0",
+      "source": "./plugins/learnings",
+      "description": "Find prior evidence, record decisions and revisit research in the repository's own Markdown.",
+      "category": "productivity",
+      "tags": [
+        "research",
+        "documentation",
+        "decisions"
+      ]
     }
   ]
 }

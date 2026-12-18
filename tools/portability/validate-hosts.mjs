@@ -54,10 +54,10 @@ async function assertSkills(installedPath, skillNames, host) {
   }
 }
 
-async function validateDevlabInstall(claude, codex) {
-  const plugin = await readJson(path.join(ROOT, "plugins/devlab/plugin.json"));
-  const selector = "devlab@bonboncinnabon";
-  const temporary = await mkdtemp(path.join(os.tmpdir(), "bonbon-devlab-install-"));
+async function validateInstall(claude, codex, name) {
+  const plugin = await readJson(path.join(ROOT, "plugins", name, "plugin.json"));
+  const selector = `${name}@bonboncinnabon`;
+  const temporary = await mkdtemp(path.join(os.tmpdir(), `bonbon-${name}-install-`));
   const claudeHome = path.join(temporary, "claude");
   const codexHome = path.join(temporary, "codex");
   try {
@@ -66,7 +66,7 @@ async function validateDevlabInstall(claude, codex) {
     const codexInstall = await run(codex.command, ["plugin", "add", selector, "--json"], { CODEX_HOME: codexHome });
     const codexResult = JSON.parse(codexInstall.stdout);
     if (codexResult.version !== plugin.version) {
-      throw new Error(`Codex installed DevLab ${codexResult.version}, expected ${plugin.version}`);
+      throw new Error(`Codex installed ${name} ${codexResult.version}, expected ${plugin.version}`);
     }
     await assertSkills(codexResult.installedPath, plugin.components.skills.map(({ name }) => name), "Codex");
 
@@ -80,6 +80,11 @@ async function validateDevlabInstall(claude, codex) {
       throw new Error(`Claude clean install did not resolve ${selector} at ${plugin.version}`);
     }
     await assertSkills(claudeResult.installPath, plugin.components.skills.map(({ name }) => name), "Claude");
+    if (name === "learnings") {
+      for (const root of [codexResult.installedPath, claudeResult.installPath]) {
+        await access(path.join(root, "references/discovery.md"));
+      }
+    }
   } finally {
     await rm(temporary, { recursive: true, force: true });
   }
@@ -105,5 +110,6 @@ for (const [host, expected, actual] of [
     throw new Error(`Expected pinned ${host} ${expected ?? "(missing)"}, got ${actual}`);
   }
 }
-await validateDevlabInstall(claude, codex);
-process.stdout.write("Pinned host contracts and clean DevLab installs validated.\n");
+await validateInstall(claude, codex, "devlab");
+await validateInstall(claude, codex, "learnings");
+process.stdout.write("Pinned host contracts and clean DevLab and Learnings installs validated.\n");
