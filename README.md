@@ -10,6 +10,7 @@ A portable plugin marketplace for Claude Code and Codex. The repository keeps ho
 | `standards` | yes | yes | Ten engineering commandments and scoped, advisory lifecycle guidance |
 | `devlab` | yes | yes | Notion-backed project setup, task workflows, synchronization, and dashboards |
 | `gaming` | yes | yes | Verified game library, non-destructive sync, device snapshots, frontend baselines, emulator settings and cheats |
+| [`learnings`](plugins/learnings/) | yes | yes | Find, record and revisit repository research, decisions and incident lessons |
 | `postgres` | yes | no | External repository; native Codex package not published here |
 
 ## Claude Code
@@ -17,21 +18,23 @@ A portable plugin marketplace for Claude Code and Codex. The repository keeps ho
 From a Claude Code session:
 
 ```text
-/plugin marketplace add bonboncinnabon/bonboncinnabon
+/plugin marketplace add bonboncinnabon/agent-plugins
 /plugin install standards@bonboncinnabon
 /plugin install butler@bonboncinnabon
 /plugin install devlab@bonboncinnabon
 /plugin install gaming@bonboncinnabon
+/plugin install learnings@bonboncinnabon
 ```
 
 Or from a shell:
 
 ```sh
-claude plugin marketplace add bonboncinnabon/bonboncinnabon
+claude plugin marketplace add bonboncinnabon/agent-plugins
 claude plugin install standards@bonboncinnabon
 claude plugin install butler@bonboncinnabon
 claude plugin install devlab@bonboncinnabon
 claude plugin install gaming@bonboncinnabon
+claude plugin install learnings@bonboncinnabon
 ```
 
 In the Claude Desktop Code surface, open the plugin manager in a Code session and use the same marketplace and plugin identifiers. Restart Claude after an update so the new package is loaded.
@@ -53,11 +56,12 @@ not bypass that host confirmation.
 ## Codex CLI
 
 ```sh
-codex plugin marketplace add bonboncinnabon/bonboncinnabon
+codex plugin marketplace add bonboncinnabon/agent-plugins
 codex plugin add standards@bonboncinnabon
 codex plugin add butler@bonboncinnabon
 codex plugin add devlab@bonboncinnabon
 codex plugin add gaming@bonboncinnabon
+codex plugin add learnings@bonboncinnabon
 ```
 
 Refresh or remove:

@@ -8,6 +8,7 @@ const config = { owner: "example", repo: "lib", project: 3, id: "PVT_test" };
 const page = (nodes = []) => ({ nodes, pageInfo: { hasNextPage: false } });
 function fixture() {
   const board = { id: config.id, public: false, viewerCanUpdate: true,
+    estimate: { id: "points", dataType: "NUMBER" },
     field: { id: "status", options: [{ id: "active", name: "In progress" }] } };
   const item = { id: "child", __typename: "Issue", number: 8, fullDatabaseId: "6000000000",
     state: "OPEN", labels: page(), projectItems: page() };
@@ -15,8 +16,8 @@ function fixture() {
     issue: { id: "parent", number: 5 } };
   return { board, item, repo, data: { viewer: { login: "example" }, user: { projectV2: board }, repository: repo } };
 }
-const request = { item: 8, parent: 5, kind: "feature", area: "ui", status: "In progress" };
-const card = name => ({ id: "card", project: { id: config.id }, fieldValueByName: { name } });
+const request = { item: 8, estimate: "3", parent: 5, kind: "feature", area: "ui", status: "In progress" };
+const card = name => ({ id: "card", estimate: null, project: { id: config.id }, fieldValueByName: { name } });
 
 test("only Orca can consider a profile exception, with approval still required by default", () => {
   for (const env of [{}, { ORCA_CLI_COMMAND: "", ORCA_TERMINAL_HANDLE: "" }]) {
@@ -85,7 +86,15 @@ for (const visibility of ["PRIVATE", "PUBLIC"]) {
         item.projectItems.nodes = [card("Backlog")];
         return { data: { addProjectV2ItemById: { item: { id: "card" } } } };
       } else if (route === "graphql" && args[1].includes("updateProjectV2ItemFieldValue")) {
-        item.projectItems.nodes = [card("In progress")];
+        const current = item.projectItems.nodes[0];
+        if (args.includes("field=points")) {
+          assert.ok(args[1].includes("number:$value"));
+          assert.ok(args.includes("value=3"));
+          current.estimate = { number: 3 };
+        } else {
+          assert.equal(current.estimate.number, 3);
+          current.fieldValueByName.name = "In progress";
+        }
         return { data: {} };
       } else assert.equal(route, "repos/example/lib/labels");
     }
@@ -93,12 +102,86 @@ for (const visibility of ["PRIVATE", "PUBLIC"]) {
     assert.equal(writes.length, 0);
     const apply = () => track(config, { ...request, apply: true }, call);
     const result = apply();
+    assert.equal(result.estimate, 3);
     assert.equal(result.status, "In progress");
     assert.equal(result.changes.pending.length, visibility === "PUBLIC" ? 3 : 0);
-    assert.equal(writes.length, visibility === "PUBLIC" ? 2 : 5);
-    if (visibility === "PUBLIC") assert.deepEqual(writes, ["graphql", "graphql"]);
+    assert.equal(writes.length, visibility === "PUBLIC" ? 3 : 6);
+    if (visibility === "PUBLIC") assert.deepEqual(writes, ["graphql", "graphql", "graphql"]);
     writes.length = 0;
     assert.ok(apply().verified);
     assert.deepEqual(writes, []);
   });
 }
+
+test("unsized issue requires a valid estimate before any write, including card creation", () => {
+  const { data, item, board } = fixture();
+  const read = (route, flag, query) => {
+    assert.equal(route, "graphql");
+    assert.match(query, /^query=query/);
+    return { data };
+  };
+  for (const cards of [[], [card("Backlog")]]) {
+    item.projectItems.nodes = cards;
+    assert.equal(track(config, { item: 8 }, read).estimateRequired, true);
+    assert.throws(() => track(config, { item: 8, apply: true }, read), /--estimate/);
+    for (const estimate of ["1", "2", "3", "5"]) {
+      assert.equal(track(config, { item: 8, estimate }, read).changes.estimate.value, Number(estimate));
+    }
+  }
+  for (const estimate of [0, 4, 8, "02", "2.0", "2e0", "", null, true, "M"]) {
+    assert.throws(() => track(config, { ...request, estimate, apply: true }, read), /--estimate/);
+  }
+  assert.throws(() => plan(config, data, { item: 8, reestimate: true }), /requires/);
+  item.projectItems.nodes[0].estimate = {};
+  assert.throws(() => track(config, { ...request, apply: true }, read), /Incomplete Estimate/);
+  item.projectItems.nodes[0].estimate = null;
+  for (const field of [null, {}, { id: "wrong", dataType: "SINGLE_SELECT" }]) {
+    board.estimate = field;
+    assert.throws(() => track(config, { ...request, apply: true }, read), /numeric Estimate/);
+  }
+  item.__typename = "PullRequest";
+  assert.equal(track(config, { item: 8 }, read).estimateRequired, false);
+  assert.throws(() => plan(config, data, { item: 8, estimate: 2 }), /only to issues/);
+});
+
+test("status changes preserve estimates, including legacy values, until explicitly revised", () => {
+  const { data, item } = fixture();
+  const current = card("Backlog");
+  current.estimate = { number: 8 };
+  item.projectItems.nodes = [current];
+  const writes = [];
+  function call(route, flag, query, ...args) {
+    if (query.startsWith("query=query")) return { data };
+    writes.push(args.find(a => a.startsWith("field=")));
+    if (args.includes("field=status")) current.fieldValueByName.name = "In progress";
+    else current.estimate.number = 5;
+    return { data: {} };
+  }
+  const apply = { item: 8, status: "In progress", apply: true };
+  assert.equal(track(config, apply, call).estimate, 8);
+  assert.equal(track(config, { ...apply, estimate: 5 }, call).estimate, 8);
+  assert.deepEqual(writes, ["field=status"]);
+  assert.equal(track(config, { ...apply, estimate: 5, reestimate: true }, call).estimate, 5);
+  assert.deepEqual(writes, ["field=status", "field=points"]);
+});
+
+test("stop on concurrent sizing and verify the persisted number after mutation", () => {
+  for (const concurrent of [true, false]) {
+    const { data, item } = fixture();
+    const current = card("Ready");
+    item.projectItems.nodes = [current];
+    let reads = 0;
+    let writes = 0;
+    function call(route, flag, query) {
+      if (query.startsWith("query=query")) {
+        if (++reads === 2 && concurrent) current.estimate = { number: 1 };
+        return { data };
+      }
+      writes++;
+      current.estimate = { number: 2 };
+      return { data: {} };
+    }
+    assert.throws(() => track(config, { item: 8, estimate: 3, apply: true }, call), concurrent ? /changed/ : /partial/);
+    assert.equal(writes, concurrent ? 0 : 1);
+  }
+});

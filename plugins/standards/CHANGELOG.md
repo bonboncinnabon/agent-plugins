@@ -1,12 +1,16 @@
 # Changelog
 
-## [0.5.1] - 2026-12-17
+## [0.6.0] - 2026-12-18
+
+### Added
+
+- Project Track previews and verifies numeric issue estimates. Status changes preserve existing estimates unless explicitly resized.
 
 ### Fixed
 
 - Project tracking respects explicit standing approval in a personal Orca profile for a requested implementation issue after verifying the private repository and account.
 
-Release tag: `standards--v0.5.1`.
+Release tag: `standards--v0.6.0`.
 
 ## [0.5.0] - 2026-12-15
 

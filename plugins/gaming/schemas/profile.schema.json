@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/bonboncinnabon/bonboncinnabon/blob/main/plugins/gaming/schemas/profile.schema.json",
+  "$id": "https://github.com/bonboncinnabon/agent-plugins/blob/main/plugins/gaming/schemas/profile.schema.json",
   "title": "Gaming profile",
   "description": "Shared gaming profile at ${XDG_CONFIG_HOME:-~/.config}/bonboncinnabon/gaming/profile.json. scripts/gaming_profile.py enforces the same rules at runtime, plus credential rejection and one canonical library.",
   "type": "object",

@@ -55,7 +55,7 @@
     },
     {
       "name": "standards",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "source": "./plugins/standards",
       "description": "Portable engineering commandments and low-noise lifecycle guidance for Claude Code and Codex.",
       "category": "developertools",
@@ -80,6 +80,18 @@
         "retroarch",
         "backup",
         "library"
+      ]
+    },
+    {
+      "name": "learnings",
+      "version": "0.1.0",
+      "source": "./plugins/learnings",
+      "description": "Find prior evidence, record decisions and revisit research in the repository's own Markdown.",
+      "category": "productivity",
+      "tags": [
+        "research",
+        "documentation",
+        "decisions"
       ]
     }
   ]

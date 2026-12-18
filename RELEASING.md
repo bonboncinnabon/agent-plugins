@@ -19,7 +19,8 @@ Current intended tags:
 
 - `devlab--v0.4.0`
 - `butler--v0.11.0`
-- `standards--v0.5.1`
+- `standards--v0.6.0`
 - `gaming--v0.1.0`
+- `learnings--v0.1.0`
 
 Never reuse or move a published tag. Release a corrected patch version instead.

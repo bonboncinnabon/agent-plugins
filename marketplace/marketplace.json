@@ -46,6 +46,15 @@
       "kind": "local",
       "path": "./plugins/gaming",
       "hosts": ["claude", "codex"]
+    },
+    {
+      "name": "learnings",
+      "kind": "local",
+      "path": "./plugins/learnings",
+      "hosts": [
+        "claude",
+        "codex"
+      ]
     }
   ]
 }
