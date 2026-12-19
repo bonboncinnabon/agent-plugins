@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0] - 2026-12-20
+
+- Keep the commandments on demand, scope rule delivery by role and path, and limit selector reminders to relevant implementation edits.
+- Add an opt-in, digest-pinned repository verifier and read-only Learnings guidance for recurring failures.
+
+Release tag: `standards--v0.7.0`.
+
 ## [0.6.0] - 2026-12-18
 
 ### Added

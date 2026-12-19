@@ -68,7 +68,7 @@ test("affected paths are normalized, deduplicated, and cannot escape the reposit
   assert.deepEqual(paths, ["src/a.ts", "src/b.ts"]);
 });
 
-test("Claude and Codex startup, resume, and clear sessions contain commandments and index without Git context", async () => {
+test("Claude and Codex startup, resume, and clear sessions contain core policy without a registry dump or Git context", async () => {
   const root = await repository();
   for (const host of ["claude", "codex"]) {
     for (const source of ["startup", "resume", "clear"]) {
@@ -81,13 +81,14 @@ test("Claude and Codex startup, resume, and clear sessions contain commandments 
         },
       );
       const guidance = response.hookSpecificOutput.additionalContext;
-      for (let index = 1; index <= 10; index += 1) {
-        assert.match(guidance, new RegExp(`C${String(index).padStart(2, "0")}\\.`));
-      }
-      assert.match(guidance, /## Supporting rule index/);
-      assert.equal(guidance.split("checks.mjs").length, 2);
+      assert.match(guidance, /Correctness, safety, and explicit requirements/);
+      assert.match(guidance, /standards\/commandments\.md/);
+      assert.doesNotMatch(guidance, /## C\d\d|checks\.mjs/);
+      assert.doesNotMatch(guidance, /Supporting rule index|CODE-COHESION|DATA-MIGRATION/);
+      assert.match(guidance, /Never expose secrets[\s\S]*Learnings lookup once, read-only/);
+      assert.match(guidance, /Required repo checks still apply/);
       assert(!guidance.includes("## Working context"));
-      assert(guidance.length <= 7_000);
+      assert(guidance.length <= 600);
       assert.deepEqual(Object.keys(response.hookSpecificOutput).sort(), ["additionalContext", "hookEventName"]);
     }
   }
@@ -105,13 +106,14 @@ test("Claude and Codex compacted sessions include capped secret-safe Git context
     });
     const guidance = response.hookSpecificOutput.additionalContext;
     assert.match(guidance, /Changed tracked paths: 1/);
+    assert.doesNotMatch(guidance, /## C\d\d|checks\.mjs/);
     assert(!guidance.includes("super-secret-value"));
     assert(!guidance.includes("example.invalid"));
     assert(!guidance.includes(root));
   }
 });
 
-test("subagent start contains exact commandments and precedence without index or Git context", async () => {
+test("subagent start contains only core policy and scoped rules without index or Git context", async () => {
   const root = await repository();
   const canonical = (await readFile(path.join(PLUGIN_ROOT, "standards/commandments.md"), "utf8")).trim();
   for (const [host, name] of [
@@ -123,7 +125,11 @@ test("subagent start contains exact commandments and precedence without index or
       env: {},
     });
     const guidance = response.hookSpecificOutput.additionalContext;
-    assert.equal(guidance, canonical);
+    assert.equal(canonical.match(/^## C\d\d\./gm).length, 10);
+    assert(guidance.includes(canonical.split("## C01.")[0].split("## Precedence")[1].trim()));
+    assert.doesNotMatch(guidance, /## C\d\d|checks\.mjs/);
+    assert(guidance.length < 1_000);
+    assert.match(guidance, /VERIFY-BEHAVIOR/);
     assert(!guidance.includes("## Supporting rule index"));
     assert(!guidance.includes("## Working context"));
   }
@@ -146,6 +152,7 @@ test("normal prompts are silent while permission_mode plan is advisory", async (
       env: {},
     });
     assert(response.hookSpecificOutput.additionalContext.length <= 2_500);
+    assert.doesNotMatch(response.hookSpecificOutput.additionalContext, /DATA-MIGRATION|CODE-COHESION/);
   }
 });
 
@@ -251,4 +258,41 @@ test("edit with no in-repository affected path emits no path-specific migration 
   });
   const response = await handleEvent("codex", payload, { pluginRoot: PLUGIN_ROOT, env: {} });
   assert(!response?.hookSpecificOutput.additionalContext.includes("DATA-MIGRATION"));
+});
+
+test("specific paths survive the cap and delegated roles have independent delivery", async () => {
+  const cwd = await repository();
+  const options = { pluginRoot: PLUGIN_ROOT, env: { PLUGIN_DATA: cwd } };
+  const payload = await fixture("codex-subagent.json", { cwd, agent_type: "architecture-reviewer" });
+  const context = async (fields) => (await handleEvent("codex", { ...payload, ...fields }, options))
+    ?.hookSpecificOutput.additionalContext;
+  assert.match(await context({}), /ARCH-BOUNDARY/);
+  assert.doesNotMatch(await context({}), /ARCH-BOUNDARY/);
+  const other = await context({ agent_id: "other" });
+  assert.match(other, /ARCH-BOUNDARY/);
+  assert.doesNotMatch(other, /VERIFY-BEHAVIOR|OPS-FAILURE/);
+  const edit = await context({ hook_event_name: "PostToolUse", tool_name: "apply_patch",
+    agent_id: undefined, agent_type: undefined,
+    tool_input: { input: "*** Update File: src/a.ts\n*** Add File: db/migrations/b.sql" } });
+  assert.match(edit, /ARCH-BOUNDARY/);
+  assert.match(edit, /DATA-MIGRATION/);
+  assert.match(edit, /CODE-COMMENTS/);
+  await mkdir(path.join(cwd, ".standards"));
+  await writeFile(path.join(cwd, ".standards/standards.json"), "{");
+  assert.match(await context({}), /## Precedence/);
+});
+
+test("selector reminder waits for a relevant implementation edit and deduplicates", async () => {
+  const cwd = await repository();
+  const options = { pluginRoot: PLUGIN_ROOT, env: { PLUGIN_DATA: cwd } };
+  const edit = async (file_path, agent_type = "worker") => {
+    const payload = await fixture("claude-edit.json", { cwd, agent_type, tool_input: { file_path } });
+    return (await handleEvent("claude", payload, options))?.hookSpecificOutput.additionalContext ?? "";
+  };
+  for (const file of ["preview.md", "tests/retry.ts", "generated/transport.js", "src/main.ts"]) {
+    assert.doesNotMatch(await edit(file), /checks\.mjs/);
+  }
+  assert.doesNotMatch(await edit("src/retry.ts", "reviewer"), /checks\.mjs/);
+  assert.match(await edit("src/retry.ts"), /Only if the diff changes behavior.*checks\.mjs/);
+  assert.doesNotMatch(await edit("src/transport.ts"), /checks\.mjs/);
 });

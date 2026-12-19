@@ -39,6 +39,12 @@ export function affectedPaths(payload, repositoryRoot) {
   return [...new Set(candidates.map((candidate) => inside(repositoryRoot, candidate)).filter(Boolean))];
 }
 
+const roles = new Map([
+  ["worker", "implementation"], ["general-purpose", "implementation"],
+  ["default", "implementation"], ["reviewer", "review"],
+  ["architecture-reviewer", "architecture"], ["code-quality-reviewer", "review"],
+]);
+
 function lifecycle(payload) {
   if (payload?.hook_event_name === "PreToolUse" && payload?.tool_name === "ExitPlanMode") return "plan";
   if (payload?.hook_event_name === "UserPromptSubmit") {
@@ -60,7 +66,8 @@ export function adaptPayload(host, payload, repositoryRoot) {
     sessionId: typeof payload.session_id === "string" ? payload.session_id : null,
     repositoryRoot,
     paths: resolvedLifecycle === "edit" ? affectedPaths(payload, repositoryRoot) : [],
-    role: "implementation",
+    role: roles.get(payload.agent_type) ?? (payload.agent_type || "implementation"),
+    agentId: typeof payload.agent_id === "string" ? payload.agent_id : null,
     toolName,
     source: resolvedLifecycle === "session" && typeof payload.source === "string" ? payload.source : null,
   };

@@ -83,9 +83,10 @@ For an imported workspace plugin, use **Refresh** on the plugin to pull a newer 
 
 ## Standards behavior
 
-Standards is automatic: hooks inject all ten commandments at root session start,
-after compaction, and when a subagent starts. Subagents receive the commandments
-and precedence rule without the supporting index or Git context. Planning and
+Standards loads compact policy at session start, after compaction and for subagents.
+The [ten commandments](plugins/standards/standards/commandments.md) and full
+rule index are available through the Standards skill on demand.
+Subagents receive role-specific guidance. Only compaction adds Git context. Planning and
 editing guidance uses compact rule IDs, is capped, and is deduplicated when host
 session storage is available. If a Codex surface does not report Plan mode,
 session guidance remains the portable fallback.
@@ -95,6 +96,8 @@ tools; normal use does not require invoking them. Version 1 is advisory: hooks d
 not deny tools, auto-approve permissions, request confirmation, or force
 continuation. Verification guidance arrives during planning and editing, while
 deterministic repository and CI validators are the hard release gates.
+[Optional repository verification](plugins/standards/README.md#optional-repository-verification)
+runs separately with explicit approval.
 
 Adding the marketplace, installing the plugin, and confirming hooks are separate
 steps controlled by each host. Claude Code and Codex may request a one-time hook

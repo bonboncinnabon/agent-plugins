@@ -14,3 +14,8 @@ Answer the question directly, bounded by the versions and conditions supported. 
 - **Contrary or uncertain** results, conflicting sources and the smallest check that would resolve the difference. Recency alone cannot settle a conflict.
 
 If no reliable match exists, list the locations, terms and limitations of the search. Avoid inferring that nobody tried it.
+
+For a recurring verification failure, search once by component, check name and
+sanitized symptom. Compare the current revision and conditions with prior fixes
+and counterexamples. Cite the relevant evidence or report the gap. Return to the
+caller without retries, capture, initialization, refresh or other writes.

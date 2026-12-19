@@ -6,7 +6,7 @@
       "title": "Preserve architectural boundaries",
       "summary": "Keep dependencies directed toward the domain and avoid boundary leaks.",
       "class": "review",
-      "lifecycles": ["plan", "edit"],
+      "lifecycles": ["plan", "edit", "subagent"],
       "paths": ["**/*"],
       "roles": ["architecture", "implementation", "review"],
       "reference": "references/architecture.md"
@@ -66,7 +66,7 @@
       "title": "Verify observable behavior",
       "summary": "Use the narrowest behavioral test first, then broader checks proportional to risk.",
       "class": "review",
-      "lifecycles": ["plan", "edit"],
+      "lifecycles": ["plan", "edit", "subagent"],
       "paths": ["**/*"],
       "roles": ["implementation", "review"],
       "reference": "references/verification.md"
@@ -106,7 +106,7 @@
       "title": "Make failure behavior explicit",
       "summary": "Define timeouts, cancellation, retries, idempotency, and observable errors at effectful boundaries.",
       "class": "review",
-      "lifecycles": ["plan", "edit"],
+      "lifecycles": ["plan", "edit", "subagent"],
       "paths": ["**/*"],
       "roles": ["implementation", "operations", "review"],
       "reference": "references/safety.md"
