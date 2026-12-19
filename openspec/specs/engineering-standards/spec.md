@@ -14,7 +14,7 @@ Standards MUST contain one canonical human-readable definition of the ten approv
 #### Scenario: Load standards at session start
 
 - **WHEN** a supported host starts a session with Standards enabled
-- **THEN** the host receives all ten commandments and the precedence rule from the canonical definition
+- **THEN** the host receives canonical precedence, essential safety and verification policy and a pointer to the full commandments on demand
 
 #### Scenario: Resolve a conflict between tenets
 
@@ -76,8 +76,8 @@ deny a tool, approve a permission, or force a continuation loop.
 #### Scenario: Start or resume a root session
 
 - **WHEN** `SessionStart` has source `startup`, `resume`, or `clear`
-- **THEN** the hook delivers the exact commandments, precedence rule, and
-  supporting-rule index through an event-supported context field
+- **THEN** the hook delivers the compact core without
+  the supporting-rule index through an event-supported context field
 
 #### Scenario: Continue after compaction
 
@@ -87,8 +87,8 @@ deny a tool, approve a permission, or force a continuation loop.
 #### Scenario: Start a delegated subagent
 
 - **WHEN** a supported host emits `SubagentStart`
-- **THEN** the hook delivers the exact commandments and precedence rule without
-  the supporting-rule index or Git context
+- **THEN** the hook delivers the compact core and applicable
+  role guidance without the supporting-rule index or Git context
 
 #### Scenario: Plan has an evidence gap
 
@@ -104,9 +104,9 @@ deny a tool, approve a permission, or force a continuation loop.
 
 ### Requirement: Low-context delivery
 
-Standards MUST inject full commandments only at root `SessionStart` and
-`SubagentStart`. Root session guidance MAY include the supporting index, while
-subagent guidance MUST omit it. Later plan and edit feedback MUST use stable rule
+Standards MUST keep full commandments and the supporting index on demand.
+Root and delegated sessions MUST omit both, including after compaction. Rules with specific paths
+require a matching path and take priority over universal rules. Later plan and edit feedback MUST use stable rule
 IDs, deduplicate already-delivered rules when session state is available, and
 respect defined output caps.
 
@@ -122,8 +122,25 @@ respect defined output caps.
 
 #### Scenario: Session guidance approaches its budget
 
-- **WHEN** session-start content would exceed 7,000 characters
-- **THEN** validation fails rather than silently dropping a commandment
+- **WHEN** root policy would exceed 1,200 characters including configured project reminders
+- **THEN** validation fails. Optional Git context may extend compacted output to 2,500 characters.
+
+#### Scenario: Behavior verification reminder
+
+- **WHEN** an implementation edit matches a selector risk
+- **THEN** remind once per available delivery state to confirm behavior in the diff before running the selector. Omit it at startup, planning and delegation.
+
+### Requirement: Explicit repository verification
+
+The verifier MUST run only on explicit invocation in a trusted checkout with
+independent digest approval for the repository module. Hooks and static review
+MUST never launch it. Report a nonzero exit, signal, timeout or missing approval
+without exposing child output or retrying.
+
+#### Scenario: A check fails repeatedly
+
+- **WHEN** verification fails again
+- **THEN** report the blocker and use Learnings lookup once if available, without writing or restarting verification
 
 ### Requirement: Safe per-session delivery state
 

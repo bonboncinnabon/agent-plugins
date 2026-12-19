@@ -109,13 +109,17 @@ export function matchesGlob(file, pattern) {
   return expandBraces(pattern).some((expanded) => globRegex(expanded).test(normalized));
 }
 
+function specific(rule) {
+  return rule.paths.length > 0 && !rule.paths.includes("**/*");
+}
+
 export function selectRules(rules, { lifecycle, role, paths = [] } = {}) {
   return rules.filter((rule) => {
     if (lifecycle && !rule.lifecycles.includes(lifecycle)) return false;
     if (role && rule.roles.length && !rule.roles.includes(role)) return false;
-    if (paths.length && rule.paths.length && !paths.some((file) => rule.paths.some((pattern) => matchesGlob(file, pattern)))) return false;
+    if ((lifecycle || paths.length) && specific(rule) && !paths.some((file) => rule.paths.some((pattern) => matchesGlob(file, pattern)))) return false;
     return true;
-  });
+  }).sort((a, b) => Number(specific(b)) - Number(specific(a)));
 }
 
 export async function resolveStandards({

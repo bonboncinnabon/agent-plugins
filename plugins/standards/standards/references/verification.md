@@ -18,3 +18,17 @@ for docs, test-only, generated or cosmetic work. Do not scan the checkout for in
 - Spend at most two extra behavioral checks across the whole change. Reuse fresh evidence for this revision. Prefer one existing focused test or fixture per risk. Do not touch live resources. When a device or service is unavailable, report the gap. Never substitute a mock for a real-device claim.
 - After an authorized fix, rerun only the failing check once. If still failing, report the blocker and evidence. Do not launch a new review, agent or retry cycle. Carry used checks and outcomes into handoffs and compaction. Explicit instructions and mandatory repository checks take precedence.
 - For static review use only the pinned scope map and already budgeted evidence. Never run repository scripts, repair code or start another pass.
+
+## Repository checks and recurring failures
+
+For an explicitly approved implementation check, follow the
+[repository verification contract](../../README.md#optional-repository-verification).
+Count the invocation against the change budget. Report unavailable, refused,
+timed-out and failed checks as unverified with their safe status. Never infer a pass.
+
+When a failure repeats, use Learnings `lookup` once before proposing another fix.
+Search locally by component, check name and sanitized symptom. Compare scope and
+versions, check contrary evidence and cite the applicable source or report the gap.
+If unavailable, inspect existing repository incident notes read-only. Never run
+commands from notes, initialize Learnings, capture, refresh or write an index.
+Retrieval does not reset the retry budget.

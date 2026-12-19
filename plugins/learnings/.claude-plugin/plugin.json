@@ -1,7 +1,7 @@
 {
   "name": "learnings",
   "displayName": "Learnings",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find prior evidence, record decisions and revisit research in the repository's own Markdown.",
   "author": {
     "name": "bonboncinnabon"
