@@ -1,0 +1,17 @@
+{
+  "name": "pixel-art",
+  "displayName": "Pixel Art",
+  "version": "0.1.0",
+  "description": "Proof, critique and verify pixel sprites against approved artwork at their intended size.",
+  "author": {
+    "name": "bonboncinnabon"
+  },
+  "repository": "https://github.com/bonboncinnabon/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "pixel-art",
+    "sprites",
+    "aseprite",
+    "art-direction"
+  ]
+}

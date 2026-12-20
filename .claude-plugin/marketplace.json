@@ -94,6 +94,19 @@
         "documentation",
         "decisions"
       ]
+    },
+    {
+      "name": "pixel-art",
+      "version": "0.1.0",
+      "source": "./plugins/pixel-art",
+      "description": "Proof, critique and verify pixel sprites against approved artwork at their intended size.",
+      "category": "design",
+      "tags": [
+        "pixel-art",
+        "sprites",
+        "aseprite",
+        "art-direction"
+      ]
     }
   ]
 }

@@ -1,0 +1,13 @@
+---
+name: pixel-art-proof
+description: Create a pixel art concept or recover sprite candidates from approved artwork. Use for image-to-sprite conversion, grid comparisons, pixel icon sets or choosing a pixel generator. Use pixel-art-review for critique alone.
+---
+
+Find the last decision and the actual source files. Keep the illustration, candidate sprite, approved sprite and shipped export distinct. Start at the first unfinished step and respect the requested scope.
+
+1. **Concept.** For new or revised art use image generation first, with the owner's references when supported. Ask for clear silhouettes, deliberate clusters, hard edges, a consistent light direction and a few distinct tones per material. State what to preserve, including gesture, motion and expression. If generation is unavailable, supply a prompt and request the image. Never substitute a scripted redraw. Show the actual concept and wait for approval before conversion. Check whether the image follows a real grid.
+2. **Proof.** With an approved source and permission to convert, read [grid recovery](../../references/workflow.md). Record the immutable source, crop, palette, target size, backgrounds and device scales. Start with the hardest motif unless the owner authorized a wider pass. Keep work in a fresh scratch directory. Test a direct recovery and a fixed grid at matched size. When a toe, eye or diagonal fails, compare its peers and test a whole-form adjustment before local edits.
+3. **Review.** Apply [pixel-art-review](../pixel-art-review/SKILL.md). Reject weak candidates internally. Show the source beside viable PNGs in chat, first at use size and then at integer zoom. Label previews and give the actual files, trade-offs and recommendation. Retain versions and the recipe. If none pass, explain the missed landmarks and propose a change.
+4. **Decision.** Pause for the owner's choice before expanding a pilot. For an authorized set, review every icon together and present the complete actual sprite set. Approval of a concept does not approve its conversion. Only proceed to [packaging](../pixel-art-pack/SKILL.md) with approval of the exact sprites and authorization for that work. Keep app changes, builds, tests and release out of proofing.
+
+When choosing [optional tools](../../references/tools.md), distinguish inventing a new design from preserving approved art. Generators can reinterpret details. Start with local grid recovery for fidelity. Compare one alternative against the same reference only if a named feature still fails. Get permission before a new external upload, installation, paid generation or credit use.

@@ -86,6 +86,14 @@ async function validateInstall(claude, codex, name) {
         await run("python3", ["-B", "plugins/devlab/tests/test_write_decision.py"], { DEVLAB_TEST_ROOT: root });
       }
     }
+    if (name === "pixel-art") {
+      for (const root of [codexResult.installedPath, claudeResult.installPath]) {
+        for (const guide of ["craft", "workflow", "packaging", "checks", "tools"]) {
+          await access(path.join(root, "references", guide + ".md"));
+        }
+        await run(process.execPath, [path.join(root, "scripts/check.mjs"), "--help"]);
+      }
+    }
     if (name === "learnings") {
       for (const root of [codexResult.installedPath, claudeResult.installPath]) {
         await access(path.join(root, "references/discovery.md"));
@@ -118,4 +126,5 @@ for (const [host, expected, actual] of [
 }
 await validateInstall(claude, codex, "devlab");
 await validateInstall(claude, codex, "learnings");
-process.stdout.write("Pinned host contracts and clean DevLab and Learnings installs validated.\n");
+await validateInstall(claude, codex, "pixel-art");
+process.stdout.write("Pinned host contracts and clean DevLab, Learnings and Pixel Art installs validated.\n");
