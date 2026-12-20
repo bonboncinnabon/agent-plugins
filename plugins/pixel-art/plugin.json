@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "name": "pixel-art",
+  "version": "0.1.0",
+  "description": "Proof, critique and verify pixel sprites against approved artwork at their intended size.",
+  "author": {
+    "name": "bonboncinnabon"
+  },
+  "repository": "https://github.com/bonboncinnabon/agent-plugins",
+  "license": "MIT",
+  "category": "Design",
+  "tags": [
+    "pixel-art",
+    "sprites",
+    "aseprite",
+    "art-direction"
+  ],
+  "hosts": [
+    "claude",
+    "codex"
+  ],
+  "components": {
+    "skills": [
+      {
+        "name": "pixel-art-proof",
+        "displayName": "Pixel Art Proof",
+        "shortDescription": "Compare one sprite against its approved illustration",
+        "defaultPrompt": "Use $pixel-art-proof to prepare one isolated sprite proof from my approved reference."
+      },
+      {
+        "name": "pixel-art-review",
+        "displayName": "Pixel Art Review",
+        "shortDescription": "Check silhouette, cluster quality and reference fidelity",
+        "defaultPrompt": "Use $pixel-art-review to compare these sprites with the approved art at actual size and integer zoom."
+      },
+      {
+        "name": "pixel-art-pack",
+        "displayName": "Pixel Art Packaging",
+        "shortDescription": "Verify approved frames and lossless sprite sheet exports",
+        "defaultPrompt": "Use $pixel-art-pack to verify the approved sprites against the exported sheets in frame order."
+      }
+    ],
+    "commands": [],
+    "hooks": null
+  },
+  "interface": {
+    "displayName": "Pixel Art",
+    "shortDescription": "Keep pixel sprites faithful from concept to export.",
+    "longDescription": "Compare artwork at its display size, check shapes across the whole set and verify each packed frame against the approved pixels. Includes offline checks for tiny details and theme variants.",
+    "developerName": "bonboncinnabon",
+    "capabilities": [
+      "Sprite proofing",
+      "Pixel art critique",
+      "Visual comparison",
+      "Export verification"
+    ],
+    "defaultPrompt": "Compare this sprite with the approved artwork on the intended background."
+  }
+}

@@ -55,6 +55,12 @@
         "claude",
         "codex"
       ]
+    },
+    {
+      "name": "pixel-art",
+      "kind": "local",
+      "path": "./plugins/pixel-art",
+      "hosts": ["claude", "codex"]
     }
   ]
 }

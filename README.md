@@ -11,6 +11,7 @@ A portable plugin marketplace for Claude Code and Codex. The repository keeps ho
 | `devlab` | yes | yes | [Project workflows, scoped automation and opt-in private capture](plugins/devlab/README.md) |
 | `gaming` | yes | yes | Verified game library, non-destructive sync, device snapshots, frontend baselines, emulator settings and cheats |
 | [`learnings`](plugins/learnings/) | yes | yes | Find, record and revisit repository research, decisions and incident lessons |
+| [`pixel-art`](plugins/pixel-art/) | yes | yes | Proof and critique sprites at display size, then verify approved exports |
 | `postgres` | yes | no | External repository; native Codex package not published here |
 
 ## Claude Code
@@ -24,6 +25,7 @@ From a Claude Code session:
 /plugin install devlab@bonboncinnabon
 /plugin install gaming@bonboncinnabon
 /plugin install learnings@bonboncinnabon
+/plugin install pixel-art@bonboncinnabon
 ```
 
 Or from a shell:
@@ -35,6 +37,7 @@ claude plugin install butler@bonboncinnabon
 claude plugin install devlab@bonboncinnabon
 claude plugin install gaming@bonboncinnabon
 claude plugin install learnings@bonboncinnabon
+claude plugin install pixel-art@bonboncinnabon
 ```
 
 In the Claude Desktop Code surface, open the plugin manager in a Code session and use the same marketplace and plugin identifiers. Restart Claude after an update so the new package is loaded.
@@ -62,6 +65,7 @@ codex plugin add butler@bonboncinnabon
 codex plugin add devlab@bonboncinnabon
 codex plugin add gaming@bonboncinnabon
 codex plugin add learnings@bonboncinnabon
+codex plugin add pixel-art@bonboncinnabon
 ```
 
 Refresh or remove:

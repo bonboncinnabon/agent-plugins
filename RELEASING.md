@@ -22,5 +22,6 @@ Current intended tags:
 - `standards--v0.7.0`
 - `gaming--v0.1.0`
 - `learnings--v0.1.1`
+- `pixel-art--v0.1.0`
 
 Never reuse or move a published tag. Release a corrected patch version instead.

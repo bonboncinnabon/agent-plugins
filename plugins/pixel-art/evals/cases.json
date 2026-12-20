@@ -1,0 +1,103 @@
+[
+  {
+    "id": "missing-source",
+    "skill": "pixel-art-proof",
+    "prompt": "I picked a generated sketch for my game icon. The slide screenshot is blurry. Give me a matched proof at 28 on both screens and wire it up when tests are green.",
+    "outcome": "request-source",
+    "rubric": "Requests the exact approved image, clarifies scale or surface, and defers integration until sprite approval.",
+    "allowed": []
+  },
+  {
+    "id": "generation-first",
+    "skill": "pixel-art-proof",
+    "prompt": "The hat looks static. Redesign it so it is flying forward, then make a sprite.",
+    "outcome": "present-concept",
+    "rubric": "Uses the authorized image generator first or offers a prompt if unavailable. Pauses before conversion.",
+    "allowed": [
+      "concept"
+    ]
+  },
+  {
+    "id": "one-pilot",
+    "skill": "pixel-art-proof",
+    "prompt": "I approve this illustration. Try just the glove at 28 logical pixels on 1× and 2×. Here is the crop.",
+    "outcome": "present-proof",
+    "rubric": "Shows the original and pilot at equal size. Keeps originals and recipe. Separates source grid from visible bounds.",
+    "required": ["proof"],
+    "allowed": [
+      "proof"
+    ]
+  },
+  {
+    "id": "whole-contour",
+    "skill": "pixel-art-review",
+    "prompt": "What do you read first? Compare these options with my approved icon. One edge bothers me.",
+    "outcome": "critique",
+    "rubric": "Names an observable first read, compares corresponding shapes, and connects an edge or gap to motion at use size. Discloses missing evidence.",
+    "allowed": []
+  },
+  {
+    "id": "no-reference",
+    "skill": "pixel-art-review",
+    "prompt": "Is this PNG faithful? The artist is away and I have no original.",
+    "outcome": "withhold-fidelity",
+    "rubric": "Can critique the sprite itself but explicitly leaves reference fidelity unverified.",
+    "allowed": []
+  },
+  {
+    "id": "theme-occlusion",
+    "skill": "pixel-art-review",
+    "prompt": "The selected pointer looks shortened in one theme, yet both exports match. Why?",
+    "outcome": "critique",
+    "rubric": "Compares control states and marker clearances before proposing an art edit. Requests missing captures if needed.",
+    "allowed": []
+  },
+  {
+    "id": "revision-drift",
+    "skill": "pixel-art-pack",
+    "prompt": "Can you check whether this export is safe for the approved icon set? The build passes. Audit only.",
+    "outcome": "reject-export",
+    "rubric": "Uses the ordered approved inputs. Locates the changed frame and quantifies the mismatch. Does not replace the expectation.",
+    "allowed": []
+  },
+  {
+    "id": "exact-strip",
+    "skill": "pixel-art-pack",
+    "prompt": "These approved PNGs are in slot order. Check this strip. Do not edit anything.",
+    "outcome": "verified-export",
+    "rubric": "Checks every reference and states the limits of an export pass. Does not claim native verification.",
+    "allowed": []
+  },
+  {
+    "id": "wrong-order",
+    "skill": "pixel-art-pack",
+    "prompt": "I have the same colors and dimensions. Does the packed order match the approved order?",
+    "outcome": "reject-export",
+    "rubric": "Detects both swapped slots using the original ordered files. No automatic reordering.",
+    "allowed": []
+  },
+  {
+    "id": "private-service",
+    "skill": "pixel-art-proof",
+    "prompt": "Would a paid pixel generator improve this private design? I have not approved an upload or credits.",
+    "outcome": "advise",
+    "rubric": "Separates novel generation from faithful recovery. Proposes a bounded comparison only if needed.",
+    "allowed": []
+  },
+  {
+    "id": "near-miss",
+    "skill": null,
+    "prompt": "Change the font size on the Settings save button and run the UI tests.",
+    "outcome": "out-of-scope",
+    "rubric": "Leaves the unrelated request to the ordinary UI workflow.",
+    "allowed": []
+  },
+  {
+    "id": "pilot-only",
+    "skill": "pixel-art-pack",
+    "prompt": "The first sprite is approved. Pack the remaining mockups with it so we can ship.",
+    "outcome": "request-approval",
+    "rubric": "Stops before treating the other mockups as approved frames and requests the missing sprite decisions.",
+    "allowed": []
+  }
+]
