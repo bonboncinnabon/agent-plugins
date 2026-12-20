@@ -1,19 +1,13 @@
 ---
 name: task
-description: Plan a Notion task through isolated proposer and critic debate, then create only the fully approved result.
+description: Plan, create or correct Notion tasks individually or in explicit batches, with optional proposer and critic review.
 ---
 
-# Plan a task
+# Plan tasks
 
-Read `../../domain/notion-capabilities.md`, `reference/task-schema.md`, `reference/proposer.md`, `reference/critic.md`, and `templates/story-output.md` before starting.
+Read and follow [the write policy](../../domain/write-policy.md) first, including preflight, decision check and verified execution. Preserve the caller's mode and scope, including capture restrictions.
 
-1. Validate `.devlab/config.yaml` and require `search`, `fetch`, `query`, and `create`.
-2. Resolve any requested Epic and fetch sibling Tasks. Read available shared repository guidance and relevant implementation sources.
-3. Verify that the active host supports two isolated subagents. If it does not, stop: `DevLab task planning requires host-native isolated subagent delegation for proposer and critic roles.`
-4. For each unlocked section, spawn a proposer using `reference/proposer.md`, then a separate critic using `reference/critic.md`. Give both the same project context and let the host choose its configured model.
-5. Present both outputs and ask the user to approve, revise, or redirect the section. Lock only approved sections.
-6. Enforce the domain rules before creation: Epics have no points; Tasks use 1, 2, 3, or 5 points; Sub-task points must sum exactly to the parent Task; Sub-tasks cannot have children.
-7. Show the complete task, properties, page body, and every Sub-task. Obtain final confirmation immediately before any Notion write.
-8. Create the parent, then confirmed Sub-tasks. On a partial connector failure, stop and report exactly which pages were created and which remain.
-
-The Task's points are authoritative. Report them once; child points explain the decomposition.
+1. Validate `.devlab/config.yaml`, the configured project and Tasks relation. Require search, fetch, query and the needed mutation capabilities from [the connector contract](../../domain/notion-capabilities.md). Resolve requested parents and fetch siblings.
+2. Enumerate requested outcomes and dependencies. Use [the task rules](reference/task-schema.md) and [page template](templates/story-output.md). Validate the complete hierarchy, point totals, required properties and each intended parent relation before writing. Start new tasks in Backlog. Route status changes through [task-transition](../task-transition/SKILL.md).
+3. For interactive planning, collaborate on scope and acceptance criteria. If requested, use [proposer](reference/proposer.md) and [critic](reference/critic.md) perspectives, in separate passes when isolated agents are unavailable. For clear authorized requests proceed without debate or section approvals.
+4. Present the full itemized plan when confirmation is needed. Check duplicates across all items and existing records. Create parents before children and verify each returned relation. For corrections preserve unrelated fields. Count each Task's points once.

@@ -7,9 +7,9 @@ import { buildProjections } from "../../../tools/portability/sync-plugins.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const PLUGIN = path.join(ROOT, "plugins/devlab");
-const SKILLS = ["setup", "sync", "dashboard", "brainstorm", "task", "task-pick", "task-close", "task-transition"];
+const SKILLS = ["capture", "setup", "sync", "dashboard", "brainstorm", "task", "task-pick", "task-close", "task-transition"];
 
-test("DevLab canonical metadata generates both host projections and eight skill UIs", async () => {
+test("DevLab canonical metadata generates both host projections and nine skill UIs", async () => {
   const outputs = await buildProjections({ root: ROOT });
   assert(outputs.has("plugins/devlab/.claude-plugin/plugin.json"));
   assert(outputs.has("plugins/devlab/.codex-plugin/plugin.json"));
@@ -32,5 +32,12 @@ test("shared skills do not embed host-only workflow contracts", async () => {
     const text = await readFile(file, "utf8");
     assert.match(text, new RegExp(`^---\\nname: ${skill}\\ndescription: .+\\n---`));
     for (const pattern of forbidden) assert.doesNotMatch(text, pattern, `${skill} contains ${pattern}`);
+  }
+});
+
+test("every writing skill loads the shared policy", async () => {
+  for (const skill of SKILLS.filter(name => name !== "dashboard")) {
+    const source = await readFile(path.join(PLUGIN, "skills", skill, "SKILL.md"), "utf8");
+    assert.ok(source.includes("../../domain/write-policy.md"), skill);
   }
 });

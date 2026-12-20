@@ -80,6 +80,12 @@ async function validateInstall(claude, codex, name) {
       throw new Error(`Claude clean install did not resolve ${selector} at ${plugin.version}`);
     }
     await assertSkills(claudeResult.installPath, plugin.components.skills.map(({ name }) => name), "Claude");
+    if (name === "devlab") {
+      for (const root of [codexResult.installedPath, claudeResult.installPath]) {
+        await access(path.join(root, "domain/write-policy.md"));
+        await run("python3", ["-B", "plugins/devlab/tests/test_write_decision.py"], { DEVLAB_TEST_ROOT: root });
+      }
+    }
     if (name === "learnings") {
       for (const root of [codexResult.installedPath, claudeResult.installPath]) {
         await access(path.join(root, "references/discovery.md"));

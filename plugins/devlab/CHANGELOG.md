@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] - 2026-12-20
+
+- Support scoped direct batches and recurring workflows with interactive defaults and optional debate.
+- Add opt-in private capture, independent inbox routing and live native preference memory.
+- Share duplicate checks, correction handling, transition safeguards and verified writes across skills.
+
 ## [0.4.0] - 2026-08-21
 
 - Add native Claude Code and Codex marketplace packaging from one canonical plugin record.

@@ -58,4 +58,4 @@
 
 ## Log
 
-- {{today_date}}: Task created through proposer and critic debate
+- {{today_date}}: Task created

@@ -24,9 +24,9 @@
     },
     {
       "name": "devlab",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source": "./plugins/devlab",
-      "description": "Task-centric project management with debate-driven planning, terminal dashboards, and confirmed Notion synchronization.",
+      "description": "Interactive task planning, scoped automation, private capture, dashboards and Notion synchronization.",
       "category": "productivity",
       "tags": [
         "notion",
@@ -34,7 +34,8 @@
         "brainstorming",
         "sync",
         "dashboard",
-        "tasks"
+        "tasks",
+        "capture"
       ]
     },
     {
