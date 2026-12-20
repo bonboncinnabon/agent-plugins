@@ -17,7 +17,7 @@ to the release commit; tags are never moved.
 
 Current intended tags:
 
-- `devlab--v0.4.0`
+- `devlab--v0.5.0`
 - `butler--v0.11.0`
 - `standards--v0.7.0`
 - `gaming--v0.1.0`

@@ -5,6 +5,8 @@ description: Connect the current repository to its matching Notion project and p
 
 # Set up DevLab
 
+Read and follow [the write policy](../../domain/write-policy.md) first. Always preview and confirm local configuration changes, then read back and validate the saved file. Stop on failure without retrying.
+
 1. Read `../../domain/notion-capabilities.md` and require `search` and `fetch` from the authenticated Notion connector. Stop with its actionable compatibility error if either operation is unavailable.
 2. If `.devlab/config.yaml` exists, validate its required fields and verify every referenced Notion object. Report drift; do not overwrite it automatically.
 3. Read `reference/legacy-config.md`. If a legacy configuration is the only configuration present, run `scripts/migrate_config.py <legacy-file> .devlab/config.yaml` to produce a preview. Show the entire neutral configuration and ask for confirmation. Only after confirmation rerun with `--confirm`. Preserve the legacy file.

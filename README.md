@@ -8,7 +8,7 @@ A portable plugin marketplace for Claude Code and Codex. The repository keeps ho
 |---|---:|---:|---|
 | `butler` | yes | yes | Executive-function-friendly task decomposition and daily planning |
 | `standards` | yes | yes | Ten engineering commandments and scoped, advisory lifecycle guidance |
-| `devlab` | yes | yes | Notion-backed project setup, task workflows, synchronization, and dashboards |
+| `devlab` | yes | yes | [Project workflows, scoped automation and opt-in private capture](plugins/devlab/README.md) |
 | `gaming` | yes | yes | Verified game library, non-destructive sync, device snapshots, frontend baselines, emulator settings and cheats |
 | [`learnings`](plugins/learnings/) | yes | yes | Find, record and revisit repository research, decisions and incident lessons |
 | `postgres` | yes | no | External repository; native Codex package not published here |
@@ -115,7 +115,7 @@ Session state contains only a host name, hashed session identifier, delivered ru
 - Windows support is deferred
 - Language-specific Rust, Python, Go, TypeScript, and other analyzers are deferred; version 1 remains language-neutral
 - Standards has no MCP server
-- DevLab requires a separately installed and authenticated Notion connector on each host; it never stores connector credentials
+- DevLab project operations require a separately installed and authenticated Notion connector on each host; it never stores connector credentials
 - `postgres` remains an external Claude entry and is deliberately absent from Codex
 
 ## Development
