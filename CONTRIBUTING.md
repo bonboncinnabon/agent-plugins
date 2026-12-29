@@ -22,3 +22,5 @@ Do not directly edit these projections:
 Run `npm run plugins:sync` after changing canonical metadata and commit the resulting projections. Run `npm run plugins:check` to verify that committed output is current.
 
 The generator supports macOS and Linux with Node 22. Plugin runtime code uses Node built-ins and has no package-install step.
+
+For [Antigravity and OpenCode](docs/portable.md), stage any new runtime files so Git lists them, then run `npm run portable:build` and `npm run portable:check`. These local packages are ignored. The repository test suite generates and checks a temporary copy. The Claude and Codex host lists govern committed marketplace projections only.

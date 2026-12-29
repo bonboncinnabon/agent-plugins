@@ -7,6 +7,8 @@
     "node": ">=22 <23"
   },
   "scripts": {
+    "portable:build": "node tools/portability/portable.mjs",
+    "portable:check": "node tools/portability/portable.mjs --check",
     "plugins:sync": "node tools/portability/sync-plugins.mjs",
     "plugins:check": "node tools/portability/sync-plugins.mjs --check",
     "validators:install": "node node_modules/@anthropic-ai/claude-code/install.cjs",

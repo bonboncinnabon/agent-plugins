@@ -1,6 +1,6 @@
 # bonboncinnabon
 
-A portable plugin marketplace for Claude Code and Codex. The repository keeps host-neutral metadata as the source of truth and commits generated Claude and Codex packages so consumers do not need a build step.
+A portable plugin marketplace for Claude Code, Codex, Antigravity CLI and OpenCode 2. Claude and Codex packages are committed. [Build and install the six local plugins for Antigravity and OpenCode](docs/portable.md) from a stable checkout.
 
 ## Plugins
 

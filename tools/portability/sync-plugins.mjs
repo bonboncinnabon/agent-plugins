@@ -85,7 +85,7 @@ function hooks(host, config) {
   return { hooks: hookMap };
 }
 
-async function loadCanonical(root) {
+export async function loadCanonical(root) {
   const marketplaceFile = path.join(root, "marketplace/marketplace.json");
   const marketplace = validateMarketplace(await readJson(marketplaceFile), marketplaceFile);
   const plugins = new Map();
