@@ -61,6 +61,12 @@
       "kind": "local",
       "path": "./plugins/pixel-art",
       "hosts": ["claude", "codex"]
+    },
+    {
+      "name": "artifacts",
+      "kind": "local",
+      "path": "./plugins/artifacts",
+      "hosts": ["claude", "codex"]
     }
   ]
 }

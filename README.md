@@ -1,6 +1,6 @@
 # bonboncinnabon
 
-A portable plugin marketplace for Claude Code, Codex, Antigravity CLI and OpenCode 2. Claude and Codex packages are committed. [Build and install the six local plugins for Antigravity and OpenCode](docs/portable.md) from a stable checkout.
+A portable plugin marketplace for Claude Code, Codex, Antigravity CLI and OpenCode 2. Claude and Codex packages are committed. [Build and install the local plugins for Antigravity and OpenCode](docs/portable.md) from a stable checkout.
 
 ## Plugins
 
@@ -12,6 +12,7 @@ A portable plugin marketplace for Claude Code, Codex, Antigravity CLI and OpenCo
 | `gaming` | yes | yes | Verified game library, non-destructive sync, device snapshots, frontend baselines, emulator settings and cheats |
 | [`learnings`](plugins/learnings/) | yes | yes | Find, record and revisit repository research, decisions and incident lessons |
 | [`pixel-art`](plugins/pixel-art/) | yes | yes | Proof and critique sprites at display size, then verify approved exports |
+| [`artifacts:publish`](plugins/artifacts/skills/publish/) | yes | yes | Publish a standalone HTML page to your phone through private Tailscale Serve |
 | `postgres` | yes | no | External repository; native Codex package not published here |
 
 ## Claude Code
@@ -26,6 +27,7 @@ From a Claude Code session:
 /plugin install gaming@bonboncinnabon
 /plugin install learnings@bonboncinnabon
 /plugin install pixel-art@bonboncinnabon
+/plugin install artifacts@bonboncinnabon
 ```
 
 Or from a shell:
@@ -38,6 +40,7 @@ claude plugin install devlab@bonboncinnabon
 claude plugin install gaming@bonboncinnabon
 claude plugin install learnings@bonboncinnabon
 claude plugin install pixel-art@bonboncinnabon
+claude plugin install artifacts@bonboncinnabon
 ```
 
 In the Claude Desktop Code surface, open the plugin manager in a Code session and use the same marketplace and plugin identifiers. Restart Claude after an update so the new package is loaded.
@@ -66,6 +69,7 @@ codex plugin add devlab@bonboncinnabon
 codex plugin add gaming@bonboncinnabon
 codex plugin add learnings@bonboncinnabon
 codex plugin add pixel-art@bonboncinnabon
+codex plugin add artifacts@bonboncinnabon
 ```
 
 Refresh or remove:

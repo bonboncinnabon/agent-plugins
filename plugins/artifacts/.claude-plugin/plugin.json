@@ -1,0 +1,16 @@
+{
+  "name": "artifacts",
+  "displayName": "Artifacts",
+  "version": "0.1.0",
+  "description": "Publish reviewed HTML pages to your phone through an existing private Tailscale Serve route.",
+  "author": {
+    "name": "bonboncinnabon"
+  },
+  "repository": "https://github.com/bonboncinnabon/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "html",
+    "artifacts",
+    "tailscale"
+  ]
+}

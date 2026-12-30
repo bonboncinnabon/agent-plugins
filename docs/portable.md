@@ -10,7 +10,7 @@ checkout="$(pwd -P)"
 
 No dependency installation is needed for these commands. The build reads working copies of Git-tracked runtime files. It writes only under `.portable/`. If a removed or renamed file is reported as extra, inspect it and move the old output aside before rebuilding. Keep configuration and personal data outside the generated directory.
 
-Choose any of `standards`, `devlab`, `gaming`, `learnings`, `butler` and `pixel-art`. Skills have unique IDs such as `devlab-setup`, `gaming-setup`, `standards` and `standards-project-track`. Keep every package intact for relative links and script imports. External services and tools still require separate setup. For Butler, specify an absolute persistent data directory outside the checkout.
+Choose any of `standards`, `devlab`, `gaming`, `learnings`, `butler`, `pixel-art` and `artifacts`. Skills have unique IDs such as `devlab-setup`, `gaming-setup`, `standards` and `standards-project-track`. Keep every package intact for relative links and script imports. External services and tools still require separate setup. For Butler, specify an absolute persistent data directory outside the checkout.
 
 ## Antigravity CLI
 
