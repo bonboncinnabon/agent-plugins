@@ -23,5 +23,6 @@ Current intended tags:
 - `gaming--v0.1.0`
 - `learnings--v0.1.1`
 - `pixel-art--v0.1.0`
+- `artifacts--v0.1.0`
 
 Never reuse or move a published tag. Release a corrected patch version instead.

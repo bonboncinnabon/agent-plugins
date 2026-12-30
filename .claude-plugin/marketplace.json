@@ -107,6 +107,18 @@
         "aseprite",
         "art-direction"
       ]
+    },
+    {
+      "name": "artifacts",
+      "version": "0.1.0",
+      "source": "./plugins/artifacts",
+      "description": "Publish reviewed HTML pages to your phone through an existing private Tailscale Serve route.",
+      "category": "productivity",
+      "tags": [
+        "html",
+        "artifacts",
+        "tailscale"
+      ]
     }
   ]
 }

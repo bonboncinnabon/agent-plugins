@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "name": "artifacts",
+  "version": "0.1.0",
+  "description": "Publish reviewed HTML pages to your phone through an existing private Tailscale Serve route.",
+  "author": { "name": "bonboncinnabon" },
+  "repository": "https://github.com/bonboncinnabon/agent-plugins",
+  "license": "MIT",
+  "category": "Productivity",
+  "tags": ["html", "artifacts", "tailscale"],
+  "hosts": ["claude", "codex"],
+  "components": {
+    "skills": [
+      {
+        "name": "publish",
+        "displayName": "Publish HTML",
+        "shortDescription": "Publish a standalone page to your phone privately",
+        "defaultPrompt": "Use $publish to review this HTML file and publish it to my phone."
+      }
+    ],
+    "commands": [],
+    "hooks": null
+  },
+  "interface": {
+    "displayName": "Artifacts",
+    "shortDescription": "Open standalone HTML pages on your phone.",
+    "longDescription": "Stage a reviewed HTML file on an existing private Tailscale service and verify the served bytes before returning the phone link.",
+    "developerName": "bonboncinnabon",
+    "capabilities": ["Private HTML publishing", "Loopback verification"],
+    "defaultPrompt": "Publish this standalone HTML page to my phone."
+  }
+}

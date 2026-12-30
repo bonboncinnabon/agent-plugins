@@ -94,6 +94,13 @@ async function validateInstall(claude, codex, name) {
         await run(process.execPath, [path.join(root, "scripts/check.mjs"), "--help"]);
       }
     }
+    if (name === "artifacts") {
+      for (const root of [codexResult.installedPath, claudeResult.installPath]) {
+        const skill = path.join(root, "skills/publish");
+        await access(path.join(skill, "references/reader.py"));
+        await run("python3", ["-B", path.join(skill, "scripts/publish.py"), "--help"]);
+      }
+    }
     if (name === "learnings") {
       for (const root of [codexResult.installedPath, claudeResult.installPath]) {
         await access(path.join(root, "references/discovery.md"));
@@ -127,4 +134,5 @@ for (const [host, expected, actual] of [
 await validateInstall(claude, codex, "devlab");
 await validateInstall(claude, codex, "learnings");
 await validateInstall(claude, codex, "pixel-art");
-process.stdout.write("Pinned host contracts and clean DevLab, Learnings and Pixel Art installs validated.\n");
+await validateInstall(claude, codex, "artifacts");
+process.stdout.write("Pinned host contracts and clean DevLab, Learnings, Pixel Art and Artifacts installs validated.\n");

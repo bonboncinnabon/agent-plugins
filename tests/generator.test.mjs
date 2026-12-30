@@ -24,6 +24,8 @@ async function fixtureRoot() {
   await cp(path.join(ROOT, "plugins/gaming/plugin.json"), path.join(root, "plugins/gaming/plugin.json"));
   await cp(path.join(ROOT, "plugins/learnings/plugin.json"), path.join(root, "plugins/learnings/plugin.json"));
   await cp(path.join(ROOT, "plugins/pixel-art/plugin.json"), path.join(root, "plugins/pixel-art/plugin.json"));
+  await mkdir(path.join(root, "plugins/artifacts/skills"), { recursive: true });
+  await cp(path.join(ROOT, "plugins/artifacts/plugin.json"), path.join(root, "plugins/artifacts/plugin.json"));
   return root;
 }
 
@@ -34,8 +36,8 @@ test("projection order and host filtering are deterministic", async () => {
   assert.equal([...first.keys()].some((target) => target.startsWith("openspec/specs/")), false);
   const claude = JSON.parse(first.get(".claude-plugin/marketplace.json"));
   const codex = JSON.parse(first.get(".agents/plugins/marketplace.json"));
-  assert.deepEqual(claude.plugins.map(({ name }) => name), ["postgres", "devlab", "butler", "standards", "gaming", "learnings", "pixel-art"]);
-  assert.deepEqual(codex.plugins.map(({ name }) => name), ["devlab", "butler", "standards", "gaming", "learnings", "pixel-art"]);
+  assert.deepEqual(claude.plugins.map(({ name }) => name), ["postgres", "devlab", "butler", "standards", "gaming", "learnings", "pixel-art", "artifacts"]);
+  assert.deepEqual(codex.plugins.map(({ name }) => name), ["devlab", "butler", "standards", "gaming", "learnings", "pixel-art", "artifacts"]);
 });
 
 test("host hook projections use collision-free discovery and intentionally differ", async () => {
